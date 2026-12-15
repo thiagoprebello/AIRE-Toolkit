@@ -1,0 +1,118 @@
+[
+    {
+        "id":  "codex",
+        "folder":  "runtime\\codex",
+        "names":  [
+                      "codex.exe",
+                      "codex-x86_64-pc-windows-msvc.exe"
+                  ],
+        "source":  "https://github.com/openai/codex/releases"
+    },
+    {
+        "id":  "node",
+        "folder":  "runtime\\node",
+        "names":  [
+                      "node.exe"
+                  ],
+        "source":  "https://nodejs.org/en/download"
+    },
+    {
+        "id":  "python",
+        "folder":  "runtime\\python",
+        "names":  [
+                      "python.exe"
+                  ],
+        "source":  "https://www.python.org/downloads/windows/"
+    },
+    {
+        "id":  "java",
+        "folder":  "runtime\\java",
+        "names":  [
+                      "java.exe"
+                  ],
+        "source":  "https://adoptium.net/temurin/releases/"
+    },
+    {
+        "id":  "git",
+        "folder":  "runtime\\git",
+        "names":  [
+                      "git.exe"
+                  ],
+        "source":  "https://git-scm.com/download/win"
+    },
+    {
+        "id":  "rea",
+        "folder":  "runtime\\rea",
+        "names":  [
+                      "rea.cmd",
+                      "rea.exe"
+                  ],
+        "source":  "https://github.com/morluto/rea"
+    },
+    {
+        "id":  "ghidra",
+        "folder":  "tools\\ghidra",
+        "names":  [
+                      "ghidraRun.bat"
+                  ],
+        "source":  "https://github.com/NationalSecurityAgency/ghidra/releases"
+    },
+    {
+        "id":  "renderdoc",
+        "folder":  "tools\\renderdoc",
+        "names":  [
+                      "renderdoccmd.exe",
+                      "qrenderdoc.exe"
+                  ],
+        "source":  "https://renderdoc.org/builds"
+    },
+    {
+        "id":  "procmon",
+        "folder":  "tools\\procmon",
+        "names":  [
+                      "Procmon64.exe"
+                  ],
+        "source":  "https://learn.microsoft.com/sysinternals/downloads/procmon"
+    },
+    {
+        "id":  "x64dbg",
+        "folder":  "tools\\x64dbg",
+        "names":  [
+                      "x64dbg.exe"
+                  ],
+        "source":  "https://github.com/x64dbg/x64dbg/releases"
+    },
+    {
+        "id":  "presentmon",
+        "folder":  "tools\\presentmon",
+        "names":  [
+                      "PresentMon-2.6.0-x64.exe",
+                      "PresentMon.exe"
+                  ],
+        "source":  "https://github.com/GameTechDev/PresentMon/releases"
+    },
+    {
+        "id":  "rga",
+        "folder":  "tools\\rga",
+        "names":  [
+                      "rga.exe"
+                  ],
+        "source":  "https://gpuopen.com/rga/"
+    },
+    {
+        "id":  "rgp",
+        "folder":  "tools\\amd-suite",
+        "names":  [
+                      "RadeonGPUProfiler.exe"
+                  ],
+        "source":  "https://gpuopen.com/rgp/"
+    },
+    {
+        "id":  "rgd",
+        "folder":  "tools\\amd-suite",
+        "names":  [
+                      "rgd.exe"
+                  ],
+        "source":  "https://gpuopen.com/rgd/"
+    }
+]

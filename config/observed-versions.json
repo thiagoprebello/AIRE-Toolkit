@@ -1,0 +1,39 @@
+{
+    "ghidra":  {
+                   "url":  "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+                   "sha256":  "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+                   "checksum":  "upstream",
+                   "version":  "12.2"
+               },
+    "java":  {
+                 "url":  "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+                 "sha256":  "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+                 "checksum":  "upstream",
+                 "version":  "25.0.5.1+2"
+             },
+    "node":  {
+                 "url":  "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
+                 "sha256":  "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
+                 "checksum":  "upstream",
+                 "version":  "24.23.0"
+             },
+    "codex":  {
+                  "url":  "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-x86_64-pc-windows-msvc.exe.zip",
+                  "sha256":  "ed468a3dd2e32167bfe9b15908bd7d1ca1644ea6ba75dea033cd0aafc535b664",
+                  "checksum":  "upstream",
+                  "version":  "0.173.0"
+              },
+    "rga":  {
+                "url":  "https://github.com/GPUOpen-Tools/radeon_gpu_analyzer/releases/download/2.15/rga-windows-x64-2.15.zip",
+                "sha256":  "1dd6fc63baa3ea00f0c4daf208b6139ca924566dd4305a77da0b6c5e52df2377",
+                "checksum":  "upstream",
+                "version":  "2.15"
+            },
+    "procmon":  {
+                    "url":  "https://download.sysinternals.com/files/ProcessMonitor.zip",
+                    "sha256":  "97330813853e0e514a11ee16a47d4c6fe90148fae834649839afb30487cc8b0b",
+                    "checksum":  "local-only",
+                    "version":  "4.13",
+                    "signature":  "Microsoft Authenticode valid"
+                }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "0.1.0-alpha",
+  "codex": "0.173.0",
+  "rea": "7.0.0",
+  "mcpProfiles": {
+    "default": "full",
+    "standard": "full",
+    "full": "full"
+  },
+  "contextPolicy": "config/context.json",
+  "agents": {
+    "maxThreads": 3,
+    "maxDepth": 1,
+    "roles": ["supervisor", "reverse", "shaders", "amd", "debug", "recompile", "review", "knowledge"]
+  },
+  "knowledge": {
+    "schemaVersion": 2,
+    "index": "logs/knowledge-v2.sqlite",
+    "sources": ["memory/*.md", "memory/*.jsonl", "projects/<id>/memory/*.md", "projects/<id>/memory/*.jsonl"],
+    "vector": "4096-bit lexical fallback; cosine over 384 float32 semantic dimensions",
+    "semantic": {
+      "runtime": "runtime/semantic",
+      "directory": "multilingual-e5-small",
+      "repository": "https://huggingface.co/Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "license": "MIT",
+      "transformers": "3.8.1",
+      "onnxruntimeNode": "1.21.0",
+      "lockSha256": "1d8d5e4602f22399d93eedb2cf9dde1efb47142601174c585de104bb6f482b07",
+      "nativeSha256": {
+        "onnxruntime.dll": "cf96b2b7de5328adafe79f9b1d818abdc04931cbcb39c6a6c9ae2ddc872ef63b",
+        "onnxruntime_binding.node": "05c102e658b33f0d8294b11ded5a53d4c3266182cf27eee60742e42ddf5c9462"
+      },
+      "dimensions": 384,
+      "sha256": {
+        "config.json": "cb99455288675345e1a4f411438d5d0adbba5fbd3a67ea4fb03c015433b996c1",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+      }
+    }
+  }
+}

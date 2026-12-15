@@ -1,0 +1,12 @@
+{
+  "standardTools": [
+    "open_binary", "binary_session", "list_procedures", "list_strings",
+    "inspect_pe_imports", "inspect_pe_unwind_ranges", "close_binary",
+    "analyze_javascript_application", "rizin_debug_session_status", "close_rizin_debug_session"
+  ],
+  "byteBudget": 4200,
+  "candidateLimit": 12,
+  "maxExcerpts": 4,
+  "excerptChars": 320,
+  "semanticFloor": 0.8370643909382742
+}

@@ -1,0 +1,3 @@
+Configurações MCP portáteis e fontes de terceiros serão armazenadas aqui. Gere caminhos absolutos no computador atual a partir de AIRE_ROOT; não copie credenciais. Veja docs/BOOTSTRAP.md.
+
+`Start.cmd --aire-agents` configura os oito arquivos TOML locais no mecanismo nativo `multi_agent_v2` do Codex 0.173.0. O supervisor deve atribuir uma pergunta verificável a cada subagente e informar as evidências já coletadas. Delegue quando o trabalho puder avançar de forma independente ou quando uma revisão independente fizer parte do aceite. Mantenha o agente principal responsável pelo escopo, pelas autorizações, pelas alterações e pela síntese.

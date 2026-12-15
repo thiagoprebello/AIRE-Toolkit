@@ -1,0 +1,27 @@
+{
+  "records": [
+    {"id":"shader","text":"Pipeline warmup deserializes shader cache entries before gameplay, but a new PSO can still trigger compilation mid-frame."},
+    {"id":"crash","text":"A Radeon graphics engine timeout produces a device removal event. Inspect the GPU crash dump and the last completed marker."},
+    {"id":"frame","text":"Compare the 99th percentile frame duration to expose intermittent stutter. Record the median, hardware and target resolution."},
+    {"id":"save","text":"Antes de migrar o progresso, copie o diretório de perfis. Valide a restauração dos arquivos em um local separado."},
+    {"id":"symbol","text":"SubmitDrawBatch calls BindDescriptorHeap before queue submission. The capture identifies a descriptor table mismatch."},
+    {"id":"loader","text":"O endereço virtual relativo de uma seção deve ser somado à base da imagem PE para localizar a função carregada."},
+    {"id":"input","text":"Use the USB polling interval and capture timestamps to investigate delayed button input."},
+    {"id":"network","text":"Client snapshot interpolation smooths position updates across inconsistent packet arrival intervals."},
+    {"id":"audio","text":"Aumente o buffer de áudio para evitar interrupções de reprodução quando a CPU está ocupada."},
+    {"id":"storage","text":"Sequential reads reduce the overhead of unpacking many compressed textures from disk."},
+    {"id":"color","text":"Convert linear color to sRGB when encoding screenshots for display."},
+    {"id":"tests","text":"Execute o teste de regressão com a mesma fixture e compare os hashes produzidos entre as duas execuções."}
+  ],
+  "queries": [
+    {"text":"pré-aquecimento de sombreadores ainda causa compilação durante o jogo", "relevant":["shader"]},
+    {"text":"qual evidência consultar quando a placa de vídeo para de responder?", "relevant":["crash"]},
+    {"text":"tail latency of frames when there are occasional hitches", "relevant":["frame"]},
+    {"text":"backup before transferring a savegame to another release", "relevant":["save"]},
+    {"text":"BindDescriptorHeap SubmitDrawBatch", "relevant":["symbol"]},
+    {"text":"compute loaded address using image base and RVA", "relevant":["loader"]},
+    {"text":"atraso de controles e frequência de leitura USB", "relevant":["input"]},
+    {"text":"trancos no som durante carga de CPU", "relevant":["audio"]},
+    {"text":"verificar se os hashes do teste de regressão coincidem", "relevant":["tests"]}
+  ]
+}

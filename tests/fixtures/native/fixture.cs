@@ -1,0 +1,1 @@
+class Fixture { static int Main() { return Add(2, 3) == 5 ? 0 : 1; } static int Add(int a, int b) { return a + b; } }

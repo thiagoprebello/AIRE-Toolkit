@@ -1,0 +1,1 @@
+developer_instructions = "Use aire-shader-debugging. Rastreie cache, warmup e criação de pipelines. Compare frametimes com baseline reproduzível."
