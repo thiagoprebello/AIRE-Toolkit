@@ -23,6 +23,10 @@ Each launcher:
 4. Synchronizes `.claude/skills` and `.claude/agents` from their sources.
 5. Passes the remaining arguments to `claude` unchanged. `--mcp-profile` and `--aire-agents` are accepted in any order before them.
 
+Run the launchers as `.\Start-Claude.cmd` (also `.\Doctor.cmd`, `.\aire.cmd`). Windows can be configured with `NoDefaultCurrentDirectoryInExePath=1`, and then CMD does not look for scripts in the current folder by bare name.
+
+The first start of each launcher with a new `CLAUDE_CONFIG_DIR` has no login. Open `.\Start-Claude-Safe.cmd` interactively and run `/login` before any `-p` run; otherwise `-p` stops with `Not logged in`.
+
 Safe and Work reject arguments that widen permissions or replace the configuration (`--dangerously-skip-permissions`, `--permission-mode`, `--settings`, `--mcp-config`, `--add-dir`, `--allowedTools`, `--plugin-dir`, …). Put the prompt after `--` when using `-p`, for example `Start-Claude.cmd -p -- "question"`.
 
 **Work is not an operating-system sandbox.** Codex Work runs commands inside the Windows sandbox; Claude Code relies on permission rules and prompts. Shell commands approved in Work run with your account's access. Use Safe for untrusted material.
@@ -38,12 +42,14 @@ Safe and Work reject arguments that widen permissions or replace the configurati
 
 ## MCP profiles
 
+Every profile, Safe included, sees the full REA catalog by default, as the Codex launchers do. Tool visibility is not permission: Safe pre-approves only Knowledge MCP, so every REA call asks first, and a `-p` run with no one to answer denies it. Work pre-approves only the ten Standard REA tools.
+
 Claude Code loads MCP tool schemas on demand, so the full REA catalog does not cost the context the Codex Standard filter was designed to save. `--mcp-profile standard` sets the same REA catalog variable but does not filter tools. This difference has not been measured.
 
 ## Telemetry
 
 ```cmd
-Start-Claude.cmd -p --output-format stream-json --verbose -- "question" > run.jsonl
+.\Start-Claude.cmd -p --output-format stream-json --verbose -- "question" > run.jsonl
 node scripts\claude-telemetry.js run.jsonl
 ```
 
