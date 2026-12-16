@@ -21,3 +21,5 @@ node_modules/
 *.dmp
 *.sav
 *.zip
+.claude/settings.local.json
+CLAUDE.local.md
