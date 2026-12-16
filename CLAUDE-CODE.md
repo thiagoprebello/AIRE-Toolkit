@@ -11,8 +11,8 @@ AIRE can launch [Claude Code](https://code.claude.com/docs) as an alternative ag
 
 | Launcher | Permission mode | Settings file |
 | --- | --- | --- |
-| `Start-Claude-Safe.cmd` | `plan` | `config/claude/safe.json`: edits, web tools, `git push` and network shell commands denied |
-| `Start-Claude.cmd` | `acceptEdits` | `config/claude/work.json`: web access asks, `git push` denied, file-tool writes limited to working directories |
+| `Start-Claude-Safe.cmd` | `plan` | `config/claude/safe.json`: edits, web tools, `git push` and network shell commands denied; Knowledge MCP pre-approved |
+| `Start-Claude.cmd` | `acceptEdits` | `config/claude/work.json`: web access asks, `git push` denied, file-tool writes limited to working directories; Knowledge MCP and the ten Standard REA tools pre-approved |
 | `Start-Claude-Full.cmd` | `bypassPermissions` | `config/claude/full.json`; requires typing `ACESSO IRRESTRITO` in a terminal |
 
 Each launcher:

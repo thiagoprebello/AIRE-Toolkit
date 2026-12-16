@@ -68,6 +68,10 @@ test('perfis de settings: Safe e Work negam bypass; Safe nega edição e rede', 
   }
   for (const tool of ['Edit', 'Write', 'NotebookEdit', 'WebFetch', 'WebSearch']) assert.ok(safe.deny.includes(tool), tool);
   assert.equal(work.blockWritesOutsideWorkingDirectories, true);
+  // Aprovação automática só para leitura de conhecimento (Safe) e o catálogo Standard do REA (Work).
+  const {standardTools} = JSON.parse(fs.readFileSync(path.join(root, 'config', 'context.json'), 'utf8'));
+  assert.deepEqual(safe.allow, ['mcp__aire_knowledge__*']);
+  assert.deepEqual(work.allow, ['mcp__aire_knowledge__*', ...standardTools.map(tool => `mcp__rea__${tool}`)]);
 });
 
 test('findClaude procura AIRE_CLAUDE, runtime e todas as variantes de PATH', () => {

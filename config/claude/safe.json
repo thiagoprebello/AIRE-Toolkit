@@ -2,6 +2,9 @@
   "permissions": {
     "defaultMode": "plan",
     "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "mcp__aire_knowledge__*"
+    ],
     "deny": [
       "Edit",
       "Write",
