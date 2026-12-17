@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added an experimental Claude Code engine: `Start-Claude*.cmd`, generated relocatable MCP configuration, Safe/Work/Full permission settings, dedicated `CLAUDE_CONFIG_DIR`, `CLAUDE.md`, `.claude/skills` and `.claude/agents`. See CLAUDE-CODE.md.
+- Added `agents/roles.json` and `agents/output.schema.json` as the role contract.
+- Launchers accept `--mcp-profile` and `--aire-agents` in any order. `aire.cmd`, `Doctor.cmd` and `Shell.cmd` clear an inherited `AIRE_NODE`.
+- Doctor reports the optional Claude Code installation.
+- Launchers keep the user's PATH on Windows, where the variable is named `Path`; child processes previously received only the AIRE folders.
+
 ## v0.1.0-alpha
 
 - Prepared a software-independent Windows x64 toolkit with portable Codex launchers, REA and Knowledge MCP.

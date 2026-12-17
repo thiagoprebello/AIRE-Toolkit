@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aire-agent-report",
+  "title": "Relatório de papel AIRE",
+  "type": "object",
+  "required": ["role", "question", "status", "findings", "hypotheses", "gaps", "confidence"],
+  "additionalProperties": false,
+  "properties": {
+    "role": {"type": "string"},
+    "question": {"type": "string", "minLength": 1},
+    "status": {"enum": ["done", "blocked", "insufficient-evidence"]},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {"type": "string", "minLength": 1},
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["source"],
+              "additionalProperties": false,
+              "properties": {
+                "source": {"type": "string", "minLength": 1},
+                "line": {"type": "integer"},
+                "address": {"type": "string"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "command": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "hypotheses": {"type": "array", "items": {"type": "string"}},
+    "gaps": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"enum": ["low", "medium", "high"]}
+  }
+}

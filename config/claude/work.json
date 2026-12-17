@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "disableBypassPermissionsMode": "disable",
+    "blockWritesOutsideWorkingDirectories": true,
+    "allow": [
+      "mcp__aire_knowledge__*",
+      "mcp__rea__open_binary",
+      "mcp__rea__binary_session",
+      "mcp__rea__list_procedures",
+      "mcp__rea__list_strings",
+      "mcp__rea__inspect_pe_imports",
+      "mcp__rea__inspect_pe_unwind_ranges",
+      "mcp__rea__close_binary",
+      "mcp__rea__analyze_javascript_application",
+      "mcp__rea__rizin_debug_session_status",
+      "mcp__rea__close_rizin_debug_session",
+      "mcp__rea__get_evidence_bundle",
+      "mcp__rea__inspect_analysis_view"
+    ],
+    "ask": [
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "PowerShell(Invoke-WebRequest *)",
+      "PowerShell(Invoke-RestMethod *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*auth.json)",
+      "Read(**/*credentials.json)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.pfx)"
+    ]
+  }
+}
