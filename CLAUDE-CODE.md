@@ -1,6 +1,6 @@
-# Claude Code engine (experimental)
+# Claude Code engine
 
-AIRE can launch [Claude Code](https://code.claude.com/docs) as an alternative agent engine. Codex remains the default and its launchers are unchanged. **Status: experimental.** The configuration is covered by local regression tests; end-to-end acceptance on Windows is pending (see [VALIDATION.md](VALIDATION.md)).
+AIRE can launch [Claude Code](https://code.claude.com/docs) as an alternative agent engine. Codex remains the default and its launchers are unchanged. **Status: validated on Windows x64 with owned fixtures** (Claude Code 2.1.351): launchers, Safe and Work headless sessions, Knowledge MCP, REA through the `aire-reverse` role, skill and role discovery, argument checks and the Full cancellation path. Interactive Full sessions, session resume, the other seven roles and the Standard profile's context effect were not exercised. See [VALIDATION.md](VALIDATION.md).
 
 ## Requirements
 

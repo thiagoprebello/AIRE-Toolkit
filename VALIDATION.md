@@ -11,11 +11,17 @@
 | Setup | Core tests require portable Node. Full setup requires already provisioned dependencies |
 | Automated provisioning, offline relocation, activation and rollback | Pending |
 
-## Claude Code (experimental)
+## Claude Code
+
+Windows x64 acceptance with Claude Code 2.1.351 and owned fixtures. Fixture hashes and the Git tree were unchanged after each run.
 
 | Capability | Status |
 | --- | --- |
-| Generated MCP configuration, permission profiles, argument checks, role contract and asset sync | Local regression tests |
-| REA and Knowledge MCP through `--mcp-config` | Exercised manually with owned fixtures before the launchers existed |
-| `Start-Claude*.cmd`, dedicated `CLAUDE_CONFIG_DIR`, skill and `aire-*` role discovery | Pending Windows acceptance |
-| Safe/Work/Full behavior, session resume and stream-json telemetry | Pending Windows acceptance |
+| Generated MCP configuration, permission profiles, argument checks, role contract and asset sync | Local regression tests and Windows CI |
+| `Start-Claude*.cmd`, Doctor detection and dedicated `CLAUDE_CONFIG_DIR` (separate login) | Validated on Windows |
+| Discovery of the seven AIRE skills and eight `aire-*` roles | Validated on Windows |
+| Safe headless session with Knowledge MCP (`search_knowledge`) | Validated on Windows |
+| Work headless session: `aire-reverse` on the native x64 fixture with REA `open_binary`, `list_procedures`, `get_evidence_bundle`, `close_binary` | Validated on Windows |
+| Safe/Work rejection of permission-widening arguments; Full cancelled without the interactive confirmation | Validated on Windows |
+| stream-json telemetry summary | Validated on Windows |
+| Interactive Full session, session resume, the other seven roles, Standard profile context effect | Not exercised |

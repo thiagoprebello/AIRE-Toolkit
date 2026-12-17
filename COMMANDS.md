@@ -8,7 +8,7 @@
 | `Start.cmd --mcp-profile standard` | Load the reduced REA catalog |
 | `Start.cmd --mcp-profile full` | Load the complete REA catalog |
 | `Start.cmd resume --all` | Open the Codex session picker |
-| `Start-Claude-Safe.cmd`, `Start-Claude.cmd`, `Start-Claude-Full.cmd` | Experimental: launch Claude Code with the selected permission profile ([details](CLAUDE-CODE.md)) |
+| `Start-Claude-Safe.cmd`, `Start-Claude.cmd`, `Start-Claude-Full.cmd` | Launch Claude Code with the selected permission profile ([details](CLAUDE-CODE.md)) |
 | `node scripts/sync-claude-assets.js [--check]` | Regenerate or verify `.claude/skills` and `.claude/agents` |
 | `node scripts/claude-telemetry.js <run.jsonl>` | Summarize a Claude Code stream-json run |
 | `aire.cmd project list` | List local project IDs |

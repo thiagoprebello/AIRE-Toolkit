@@ -13,6 +13,6 @@ Use `Start.cmd --aire-agents` to opt into native Codex multi-agent support. The 
 | review | Code Reviewer |
 | knowledge | Knowledge Specialist |
 
-The contract for each role (responsibilities, non-goals, skills, tools, write access, stop criterion, budget and report schema) lives in `agents/roles.json` and `agents/output.schema.json`. The experimental Claude Code engine exposes the roles as `.claude/agents/aire-<id>.md`, generated from that contract; the Codex TOML files are unchanged.
+The contract for each role (responsibilities, non-goals, skills, tools, write access, stop criterion, budget and report schema) lives in `agents/roles.json` and `agents/output.schema.json`. The Claude Code engine exposes the roles as `.claude/agents/aire-<id>.md`, generated from that contract; the Codex TOML files are unchanged.
 
 Enable a role only when the task benefits from it. The Code Reviewer role was exercised on an owned fixture. The other roles are configuration templates pending individual acceptance tests.

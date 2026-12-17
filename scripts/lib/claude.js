@@ -1,5 +1,5 @@
 'use strict';
-// Integração experimental do Claude Code como motor alternativo do AIRE.
+// Integração do Claude Code como motor alternativo do AIRE.
 // Funções puras (sem efeitos colaterais) para facilitar testes; scripts/aire.js faz a E/S.
 const fs = require('node:fs');
 const os = require('node:os');
