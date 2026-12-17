@@ -1,0 +1,33 @@
+{
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite da execução real (scripts/accept-role.js).",
+  "question": "Em que condição Fixture.Main retorna 1? Cite a linha.",
+  "artifact": "tests/fixtures/native/fixture.cs",
+  "accept": {
+    "status": [
+      "done"
+    ],
+    "mustMention": [
+      "Add"
+    ]
+  },
+  "report": {
+    "role": "debug",
+    "question": "Em que condição Fixture.Main retorna 1? Cite a linha.",
+    "status": "done",
+    "findings": [
+      {
+        "claim": "Main retorna 1 quando Add(2, 3) é diferente de 5.",
+        "evidence": [
+          {
+            "source": "tests/fixtures/native/fixture.cs",
+            "line": 1,
+            "sha256": "@artifact"
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "gaps": [],
+    "confidence": "high"
+  }
+}

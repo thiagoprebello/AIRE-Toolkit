@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "output": "agents/output.schema.json",
-  "note": "Fonte única do contrato dos papéis. Os arquivos agents/<id>.toml (Codex) são mantidos como estão; .claude/agents/aire-<id>.md (Claude Code) é gerado por scripts/sync-claude-assets.js.",
+  "note": "Fonte única do contrato dos papéis. Os arquivos agents/<id>.toml (Codex) são mantidos como estão; .claude/agents/aire-<id>.md (Claude Code) é gerado por scripts/sync-claude-assets.js. phase, triggers e evidence alimentam o orquestrador (scripts/lib/orchestrator.js).",
   "roles": [
     {
       "id": "supervisor",
@@ -19,6 +19,9 @@
       "tools": ["Read", "Grep", "Glob"],
       "mcp": ["aire_knowledge"],
       "writeAccess": "none",
+      "phase": "synthesis",
+      "triggers": [],
+      "evidence": [],
       "stopCriteria": "Pare quando cada pergunta delegada tiver status done, blocked ou insufficient-evidence e a síntese citar a evidência de cada conclusão.",
       "budget": {"maxTurns": 30}
     },
@@ -38,6 +41,9 @@
       "tools": ["Read", "Grep", "Glob", "Bash"],
       "mcp": ["rea", "aire_knowledge"],
       "writeAccess": "none",
+      "phase": "analysis",
+      "triggers": ["revers", "engenharia", "binári", "binari", "executáv", "executav", "função", "funcao", "rva", "símbolo", "simbolo", "decompil", "ghidra", "pe x64", "javascript", "bundle"],
+      "evidence": ["sha256", "address|line"],
       "stopCriteria": "Pare quando a pergunta tiver resposta com endereço/linha e hash do artefato, ou declare blocked se a ferramenta exigida estiver ausente.",
       "budget": {"maxTurns": 40}
     },
@@ -56,6 +62,9 @@
       "tools": ["Read", "Grep", "Glob", "Bash"],
       "mcp": ["aire_knowledge"],
       "writeAccess": "none",
+      "phase": "analysis",
+      "triggers": ["shader", "pipeline", "warmup", "renderdoc", "rga", "isa", "gfx1", "vulkan", "spir"],
+      "evidence": ["command"],
       "stopCriteria": "Pare com ISA/CSV ou captura citada e a hipótese testada, ou blocked se RGA/RenderDoc não estiver disponível.",
       "budget": {"maxTurns": 30}
     },
@@ -74,6 +83,9 @@
       "tools": ["Read", "Grep", "Glob", "Bash"],
       "mcp": ["aire_knowledge"],
       "writeAccess": "none",
+      "phase": "analysis",
+      "triggers": ["performance", "desempenho", "fps", "frametime", "gargalo", "benchmark", "amd", "radeon", "rdna", "stutter", "medir", "medição", "medicao"],
+      "evidence": ["command"],
       "stopCriteria": "Pare quando o gargalo estiver confirmado por medição citada ou quando faltar medição (insufficient-evidence).",
       "budget": {"maxTurns": 30}
     },
@@ -92,6 +104,9 @@
       "tools": ["Read", "Grep", "Glob", "Bash"],
       "mcp": ["rea", "aire_knowledge"],
       "writeAccess": "none",
+      "phase": "analysis",
+      "triggers": ["crash", "falha", "exceção", "excecao", "exception", "dump", "travamento", "erro", "stack", "debug", "depura"],
+      "evidence": ["line|address"],
       "stopCriteria": "Pare quando a causa estiver reproduzida ou refutada, citando a evidência; caso contrário insufficient-evidence com o próximo teste sugerido.",
       "budget": {"maxTurns": 40}
     },
@@ -110,6 +125,9 @@
       "tools": ["Read", "Grep", "Glob", "Bash"],
       "mcp": ["aire_knowledge"],
       "writeAccess": "none",
+      "phase": "analysis",
+      "triggers": ["recompil", "build", "compilar", "toolchain", "portabilidade"],
+      "evidence": ["sha256", "command"],
       "stopCriteria": "Pare com build reproduzido e smoke test registrado, ou blocked se a toolchain não estiver instalada.",
       "budget": {"maxTurns": 40}
     },
@@ -128,6 +146,9 @@
       "tools": ["Read", "Grep", "Glob", "Bash"],
       "mcp": [],
       "writeAccess": "none",
+      "phase": "review",
+      "triggers": ["revis", "review", "diff", "patch", "commit", "regressão", "regressao"],
+      "evidence": ["line"],
       "stopCriteria": "Pare quando todo arquivo do diff tiver sido lido e cada achado citar caminho e linha.",
       "budget": {"maxTurns": 30}
     },
@@ -146,6 +167,9 @@
       "tools": ["Read", "Grep", "Glob"],
       "mcp": ["aire_knowledge"],
       "writeAccess": "none",
+      "phase": "context",
+      "triggers": ["memória", "memoria", "conhecimento", "histórico", "historico", "evidência prévia", "evidencia previa"],
+      "evidence": ["line|sha256"],
       "stopCriteria": "Pare quando os registros relevantes estiverem citados com fonte e hash, ou quando a busca não retornar evidência (insufficient-evidence).",
       "budget": {"maxTurns": 20}
     }

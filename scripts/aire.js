@@ -44,19 +44,9 @@ async function start(argv, autonomy) {
  if (!fs.existsSync(rea)) throw Error('REA ausente');
  const overrides = [
   ...policyArgs(autonomy, args),
-  '-c','mcp_servers.rea.command='+JSON.stringify(process.execPath),
-  '-c','mcp_servers.rea.args='+JSON.stringify([rea,'mcp']),
-  '-c','mcp_servers.rea.env.REA_MCP_TOOL_CATALOG_PROFILE='+JSON.stringify(catalog),
-  '-c','mcp_servers.rea.env.JAVA_HOME='+JSON.stringify(env.JAVA_HOME || ''),
-  '-c','mcp_servers.rea.env.GHIDRA_INSTALL_DIR='+JSON.stringify(env.GHIDRA_INSTALL_DIR || ''),
-  '-c','mcp_servers.aire_knowledge.command='+JSON.stringify(process.execPath),
-  '-c','mcp_servers.aire_knowledge.args='+JSON.stringify([path.join(root,'scripts','knowledge-mcp.js')]),
-  '-c','mcp_servers.aire_knowledge.tool_timeout_sec=180',
+  ...require('./lib/codex').mcpOverrides({root, node: process.execPath, catalog, javaHome: env.JAVA_HOME, ghidraDir: env.GHIDRA_INSTALL_DIR,
+   standardTools: profile === 'standard' ? require('../config/context.json').standardTools : null}),
  ];
- if (profile === 'standard') {
-  const {standardTools} = require('../config/context.json');
-  overrides.push('-c', 'mcp_servers.rea.enabled_tools='+JSON.stringify(standardTools));
- }
  if (enableAgents) {
   overrides.push('--enable', 'multi_agent_v2',
    '-c', `agents.max_threads=${agents.maxThreads}`, '-c', `agents.max_depth=${agents.maxDepth}`);

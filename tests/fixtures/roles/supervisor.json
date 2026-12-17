@@ -1,0 +1,42 @@
+{
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite da execução real (scripts/accept-role.js).",
+  "question": "Qual o RVA de fixture_add e o que ela retorna para (2, 3)?",
+  "artifact": "tests/fixtures/native/fixture_native.exe",
+  "roles": [
+    "reverse",
+    "debug",
+    "supervisor"
+  ],
+  "accept": {
+    "status": [
+      "done"
+    ],
+    "mustMention": [
+      "fixture_add"
+    ]
+  },
+  "report": {
+    "role": "supervisor",
+    "question": "Qual o RVA de fixture_add e o que ela retorna para (2, 3)?",
+    "status": "done",
+    "findings": [
+      {
+        "claim": "fixture_add (RVA 0x1000) retorna a soma; para (2, 3) o resultado é 5.",
+        "evidence": [
+          {
+            "source": "tests/fixtures/native/fixture_native.exe",
+            "address": "0x1000",
+            "sha256": "4fc21e69b6f476b8502b1070aab7c235473c86923342c1ca8a33adda0997329d"
+          },
+          {
+            "source": "tests/fixtures/native/fixture_native.c",
+            "line": 2
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "gaps": [],
+    "confidence": "high"
+  }
+}
