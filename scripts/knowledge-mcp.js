@@ -36,7 +36,7 @@ async function handle({method, params = {}}) {
   const result = await search(root, args.query, args.project,
     {version: args.version, build: args.build, hardware: args.hardware,
       limit: settings.candidateLimit, signals: true});
-  const context = packContext(result, {...args, byteBudget: settings.byteBudget});
+  const context = packContext(result, {...args, root, byteBudget: settings.byteBudget});
   return {content: [{type: 'text', text: JSON.stringify(context)}]};
 }
 

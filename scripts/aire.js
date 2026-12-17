@@ -69,7 +69,7 @@ async function start(argv, autonomy) {
  fs.mkdirSync(env.CODEX_HOME,{recursive:true});
  return run(tools.codex,[...overrides,...args]);
 }
-// Motor alternativo experimental: Claude Code. Ver CLAUDE-CODE.md.
+// Motor alternativo: Claude Code. Ver CLAUDE-CODE.md.
 async function startClaude(argv, autonomy) {
  const claude = require('./lib/claude');
  const {profile, agents: enableAgents, rest: args, catalog} = launchArgs(argv);
@@ -95,7 +95,7 @@ function doctor() {
  console.log('Claude Code state:', claude.stateDir(env));
  for(const item of manifest) console.log(`${tools[item.id] ? 'FOUND' : 'MISSING'} ${item.id}: ${tools[item.id] || item.folder}`);
  for (const [id,args] of [['node',['--version']],['codex',['--version']],['python',['--version']],['java',['--version']],['git',['--version']]]) if(tools[id]) { console.log(`--- ${id}`); run(tools[id],args); }
- console.log(`${claudeExe ? 'FOUND' : 'MISSING'} claude (opcional, experimental): ${claudeExe || 'PATH, runtime\\claude ou AIRE_CLAUDE'}`);
+ console.log(`${claudeExe ? 'FOUND' : 'MISSING'} claude (opcional): ${claudeExe || 'PATH, runtime\\claude ou AIRE_CLAUDE'}`);
  if (claudeExe) { console.log('--- claude'); run(claudeExe,['--version']); }
  const rea=path.join(root,'runtime','rea','node_modules','rea-agents','scripts','rea.mjs');
  if(fs.existsSync(rea)) { console.log('--- rea'); run(process.execPath,[rea,'--version']); }

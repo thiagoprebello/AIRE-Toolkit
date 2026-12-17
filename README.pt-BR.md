@@ -14,7 +14,7 @@ O AIRE combina ferramentas especializadas, memória de investigação e um agent
 
 Os launchers configuram a autonomia do Codex. O REA MCP conecta os provedores de análise, como o Ghidra. O Knowledge MCP recupera evidências por escopo com SQLite FTS5 e embeddings multilíngues locais, dentro de um orçamento de contexto. [Diagrama de arquitetura](ARCHITECTURE.md) · [RAG local](RAG.md) · [Perfis MCP](MCP.md)
 
-Experimental: `Start-Claude-Safe.cmd`, `Start-Claude.cmd` e `Start-Claude-Full.cmd` iniciam o Claude Code com os mesmos servidores MCP, skills e papéis. O aceite no Windows está pendente; o perfil Work do Claude Code não é sandbox de SO. Veja [Claude Code](CLAUDE-CODE.md).
+`Start-Claude-Safe.cmd`, `Start-Claude.cmd` e `Start-Claude-Full.cmd` iniciam o Claude Code com os mesmos servidores MCP, skills e papéis, validados no Windows com fixtures próprias. O perfil Work do Claude Code não é sandbox de SO. Veja [Claude Code](CLAUDE-CODE.md).
 
 A versão **v0.1.0-alpha** é destinada ao Windows x64. As validações com fixtures próprias cobrem PE nativo x64 com REA/Ghidra, JavaScript, recuperação local e uso simultâneo de REA MCP e Knowledge MCP em sessões autenticadas. Depuração ativa, outros formatos e análises avançadas precisam de validação por provedor.
 
