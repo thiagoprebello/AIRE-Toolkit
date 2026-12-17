@@ -1,3 +1,4 @@
 # Preserve the byte-for-byte lockfile digest checked by the offline encoder.
 config/semantic/package-lock.json text eol=lf
 tests/fixtures/native/*.exe binary
+tests/fixtures/roles/*.diff text eol=lf

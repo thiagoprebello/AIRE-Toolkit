@@ -13,6 +13,13 @@
     "maxDepth": 1,
     "roles": ["supervisor", "reverse", "shaders", "amd", "debug", "recompile", "review", "knowledge"]
   },
+  "orchestration": {
+    "maxAttempts": 2,
+    "maxTotalTurns": 200,
+    "maxEvidenceItems": 40,
+    "taskTimeoutMinutes": 20,
+    "missions": "logs/missions/<id>"
+  },
   "knowledge": {
     "schemaVersion": 2,
     "index": "logs/knowledge-v2.sqlite",

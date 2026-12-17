@@ -1,0 +1,32 @@
+{
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite da execução real (scripts/accept-role.js).",
+  "question": "Que evidência prévia existe sobre tests/fixtures/native/fixture_native.exe?",
+  "artifact": "tests/fixtures/native/fixture_native.exe",
+  "accept": {
+    "status": [
+      "done",
+      "insufficient-evidence"
+    ],
+    "mustMention": []
+  },
+  "report": {
+    "role": "knowledge",
+    "question": "Que evidência prévia existe sobre tests/fixtures/native/fixture_native.exe?",
+    "status": "done",
+    "findings": [
+      {
+        "claim": "Registro anterior identifica fixture_native.exe como PE x64 próprio do AIRE.",
+        "evidence": [
+          {
+            "source": "memory/knowledge.jsonl",
+            "line": 3,
+            "command": "search_knowledge fixture_native"
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "gaps": [],
+    "confidence": "medium"
+  }
+}

@@ -20,4 +20,4 @@ flowchart LR
 
 The platform resolves dependencies relative to its own root. A project registration keeps the location of an authorized external directory in private local state. The registry inventories top-level markers and file extensions without running target code. Provider results and retrieved evidence should be independently checked against artifact identity, build and source.
 
-See [projects](PROJECTS.md), [skills](SKILLS.md), [agents](AGENTS-ROLES.md), [retrieval](RAG.md) and [MCP](MCP.md).
+See [projects](PROJECTS.md), [skills](SKILLS.md), [agents](AGENTS-ROLES.md), [orchestration](ORCHESTRATION.md), [retrieval](RAG.md) and [MCP](MCP.md).

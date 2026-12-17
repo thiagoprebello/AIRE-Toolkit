@@ -11,6 +11,9 @@
 | `Start-Claude-Safe.cmd`, `Start-Claude.cmd`, `Start-Claude-Full.cmd` | Launch Claude Code with the selected permission profile ([details](CLAUDE-CODE.md)) |
 | `node scripts/sync-claude-assets.js [--check]` | Regenerate or verify `.claude/skills` and `.claude/agents` |
 | `node scripts/claude-telemetry.js <run.jsonl>` | Summarize a Claude Code stream-json run |
+| `aire.cmd orchestrate [--engine claude\|codex] [--roles a,b] [--artifact <file>] [--diff <file>] [--run] <request>` | Experimental: plan (default) or run a multi-agent mission ([details](ORCHESTRATION.md)) |
+| `aire.cmd mission list`, `aire.cmd mission show <id>` | Read mission records in `logs/missions` |
+| `node scripts/accept-role.js <role\|all> [--run]` | Acceptance run of one role against its owned fixture |
 | `aire.cmd project list` | List local project IDs |
 | `aire.cmd project register <id> <directory>` | Register an authorized external directory |
 | `aire.cmd project inspect <id>` | Inventory markers and compatible local provider candidates |
