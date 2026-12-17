@@ -15,7 +15,7 @@ function find(dir, names, depth = 0) {
 const tools = Object.fromEntries(manifest.map(item => [item.id, find(path.join(root,item.folder),item.names)]));
 if (tools.java) env.JAVA_HOME=path.dirname(path.dirname(tools.java));
 if (tools.ghidra) env.GHIDRA_INSTALL_DIR=path.dirname(tools.ghidra);
-env.PATH = [...new Set(Object.values(tools).filter(Boolean).map(p=>path.dirname(p))),env.PATH].join(path.delimiter);
+require('./lib/launch-args').prependPath(env, Object.values(tools).filter(Boolean).map(p=>path.dirname(p)));
 const mode = process.argv[2] || 'doctor';
 function launchArgs(args) {
  const {parseLaunchArgs} = require('./lib/launch-args');

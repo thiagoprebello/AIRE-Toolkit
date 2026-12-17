@@ -37,7 +37,7 @@ function renderAgent(role, schemaPath) {
     '## Responsabilidades', ...role.responsibilities.map(item => `- ${item}`), '',
     '## Fora do escopo', ...role.nonGoals.map(item => `- ${item}`), '');
   if (role.optionalSkills.length) {
-    lines.push('## Skills opcionais', `Use se estiverem provisionadas: ${role.optionalSkills.join(', ')}.`, '');
+    lines.push('## Skills opcionais', `Não fazem parte deste repositório: vêm dos pacotes REA ou Superpowers (ver SKILLS.md). Use-as só se aparecerem nas skills disponíveis; senão siga as skills AIRE acima: ${role.optionalSkills.join(', ')}.`, '');
   }
   lines.push('## Acesso',
     role.writeAccess === 'none'

@@ -25,7 +25,7 @@ Siga AGENTS.md. Trabalhe apenas com software autorizado e fixtures próprias.
 - Concluir só com base em pseudocódigo
 
 ## Skills opcionais
-Use se estiverem provisionadas: reverse-engineer-anything.
+Não fazem parte deste repositório: vêm dos pacotes REA ou Superpowers (ver SKILLS.md). Use-as só se aparecerem nas skills disponíveis; senão siga as skills AIRE acima: reverse-engineer-anything.
 
 ## Acesso
 - Somente leitura. Alterações ficam com o agente principal; proponha-as no relatório.

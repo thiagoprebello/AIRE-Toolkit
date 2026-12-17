@@ -21,4 +21,15 @@ function parseLaunchArgs(args, {profiles, defaultProfile}) {
   return {profile, agents, rest};
 }
 
-module.exports = {parseLaunchArgs};
+// Coloca as pastas do AIRE à frente do PATH do usuário, mantendo uma única chave.
+// No Windows a variável costuma se chamar "Path"; com "PATH" e "Path" juntas o processo filho
+// pode receber só as pastas do AIRE e perder o PATH do usuário (ex.: .local\bin do Claude Code).
+function prependPath(env, dirs, delimiter = require('node:path').delimiter) {
+  const keys = Object.keys(env).filter(key => key.toUpperCase() === 'PATH');
+  const userPath = keys.map(key => env[key]).find(Boolean);
+  for (const key of keys) delete env[key];
+  env.PATH = [...new Set(dirs), userPath].filter(Boolean).join(delimiter);
+  return env;
+}
+
+module.exports = {parseLaunchArgs, prependPath};

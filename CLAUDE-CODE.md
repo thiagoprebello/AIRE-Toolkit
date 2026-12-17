@@ -42,7 +42,7 @@ Safe and Work reject arguments that widen permissions or replace the configurati
 
 ## MCP profiles
 
-Every profile, Safe included, sees the full REA catalog by default, as the Codex launchers do. Tool visibility is not permission: Safe pre-approves only Knowledge MCP, so every REA call asks first, and a `-p` run with no one to answer denies it. Work pre-approves only the ten Standard REA tools.
+Every profile, Safe included, sees the full REA catalog by default, as the Codex launchers do. Tool visibility is not permission: Safe pre-approves only Knowledge MCP, so every REA call asks first, and a `-p` run with no one to answer denies it. Work pre-approves the ten Standard REA tools plus `get_evidence_bundle` (marked `readOnlyHint` by REA 7.0.0) and `inspect_analysis_view`, which only read Evidence the session already retained. Bash is not pre-approved in any profile. In every profile the REA catalog stays `full`; only the pre-approved list differs.
 
 Claude Code loads MCP tool schemas on demand, so the full REA catalog does not cost the context the Codex Standard filter was designed to save. `--mcp-profile standard` sets the same REA catalog variable but does not filter tools. This difference has not been measured.
 

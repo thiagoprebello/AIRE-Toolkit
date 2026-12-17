@@ -24,7 +24,7 @@ Siga AGENTS.md. Trabalhe apenas com software autorizado e fixtures próprias.
 - Apagar dumps ou logs
 
 ## Skills opcionais
-Use se estiverem provisionadas: systematic-debugging.
+Não fazem parte deste repositório: vêm dos pacotes REA ou Superpowers (ver SKILLS.md). Use-as só se aparecerem nas skills disponíveis; senão siga as skills AIRE acima: systematic-debugging.
 
 ## Acesso
 - Somente leitura. Alterações ficam com o agente principal; proponha-as no relatório.

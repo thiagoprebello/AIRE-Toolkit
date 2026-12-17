@@ -71,7 +71,9 @@ test('perfis de settings: Safe e Work negam bypass; Safe nega edição e rede', 
   // Aprovação automática só para leitura de conhecimento (Safe) e o catálogo Standard do REA (Work).
   const {standardTools} = JSON.parse(fs.readFileSync(path.join(root, 'config', 'context.json'), 'utf8'));
   assert.deepEqual(safe.allow, ['mcp__aire_knowledge__*']);
-  assert.deepEqual(work.allow, ['mcp__aire_knowledge__*', ...standardTools.map(tool => `mcp__rea__${tool}`)]);
+  // Mais as duas ferramentas REA que só leem evidência já retida (get_evidence_bundle tem readOnlyHint no REA 7.0.0).
+  assert.deepEqual(work.allow, ['mcp__aire_knowledge__*', ...standardTools.map(tool => `mcp__rea__${tool}`),
+    'mcp__rea__get_evidence_bundle', 'mcp__rea__inspect_analysis_view']);
 });
 
 test('findClaude procura AIRE_CLAUDE, runtime e todas as variantes de PATH', () => {
