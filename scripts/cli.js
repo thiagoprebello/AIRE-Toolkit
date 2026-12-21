@@ -4,7 +4,7 @@ const core=require('./lib/intelligence');
 function output(value){console.log(JSON.stringify(value,null,2));}
 function cli(args,ctx){const [command,...rest]=args; const {root,tools}=ctx;
  switch(command){
- case 'help': console.log('AIRE: help, doctor, version, tools, skills, project, report, scan <arquivo>, plan [--project <id>] <tarefa>, orchestrate [--engine claude|codex] [--roles a,b] [--artifact <arquivo>] [--diff <arquivo>] [--run] <tarefa>, mission list|show <id>, knowledge [--project <id>] <consulta>, verify [--project <id>] <arquivo> <consulta>, fixture <JavaScript|PE x64|shader>, backup <arquivo>, restore <backup> <diretório-novo>, reverse|shaders|crash|benchmark <tarefa>, memory list <global|project> [projeto], memory add <global|project> <projeto|-> <categoria> <texto>. Para ferramentas: aire <id> [args].');return true;
+ case 'help': console.log('AIRE: help, doctor, version, tools, skills, project, report, scan <arquivo>, plan [--project <id>] <tarefa>, orchestrate [--engine claude|codex] [--roles a,b] [--artifact <arquivo>] [--diff <arquivo>] [--run] <tarefa>, mission list|show <id>, accept <papel|all> [--run], knowledge [--project <id>] <consulta>, verify [--project <id>] <arquivo> <consulta>, fixture <JavaScript|PE x64|shader>, backup <arquivo>, restore <backup> <diretório-novo>, reverse|shaders|crash|benchmark <tarefa>, memory list <global|project> [projeto], memory add <global|project> <projeto|-> <categoria> <texto>. Para ferramentas: aire <id> [args].');return true;
  case 'version': if(rest.length)throw Error('version não aceita argumentos'); output({name:'AIRE Toolkit',version:require('../config/intelligence.json').version,node:process.version});return true;
  case 'tools': if(rest.length)throw Error('tools não aceita argumentos');output(Object.entries(tools).map(([id,p])=>({id,available:Boolean(p),path:p&&path.relative(root,p)})));return true;
  case 'skills': {if(rest.length)throw Error('skills não aceita argumentos');const base=path.join(root,'.agents','skills');output(fs.readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()&&fs.existsSync(path.join(base,e.name,'SKILL.md'))).map(e=>({name:e.name,path:path.relative(root,path.join(base,e.name,'SKILL.md'))})));return true;}
@@ -40,6 +40,8 @@ function cli(args,ctx){const [command,...rest]=args; const {root,tools}=ctx;
  }
  case 'orchestrate':
    return require('./lib/orchestrate-cli').orchestrate(rest, {...ctx, output}).then(code => { if (code) process.exitCode = code; });
+ case 'accept':
+   return require('./lib/acceptance').accept(rest, ctx).then(code => { if (code) process.exitCode = code; });
  case 'mission':
    require('./lib/orchestrate-cli').mission(rest, {...ctx, output});
    return true;

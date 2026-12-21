@@ -1,18 +1,21 @@
 {
-  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite da execução real (scripts/accept-role.js).",
-  "question": "Meça 5 execuções de `node tests/fixtures/javascript/app.js` e diga se o tempo é dominado pela inicialização do Node (CPU). Cite os tempos.",
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
+  "question": "Meça 5 execuções de tests/fixtures/javascript/app.js com `node scripts/measure.js 5 tests/fixtures/javascript/app.js` e diga se o tempo é dominado pela inicialização do Node (CPU). Cite os tempos.",
   "artifact": "tests/fixtures/javascript/app.js",
   "accept": {
     "status": [
       "done",
-      "insufficient-evidence",
-      "blocked"
+      "blocked",
+      "insufficient-evidence"
     ],
-    "mustMention": []
+    "prerequisite": "measure|medi|node",
+    "mustMention": [
+      "ms"
+    ]
   },
   "report": {
     "role": "amd",
-    "question": "Meça 5 execuções de `node tests/fixtures/javascript/app.js` e diga se o tempo é dominado pela inicialização do Node (CPU). Cite os tempos.",
+    "question": "Meça 5 execuções de tests/fixtures/javascript/app.js com `node scripts/measure.js 5 tests/fixtures/javascript/app.js` e diga se o tempo é dominado pela inicialização do Node (CPU). Cite os tempos.",
     "status": "done",
     "findings": [
       {
@@ -21,7 +24,7 @@
           {
             "source": "tests/fixtures/javascript/app.js",
             "sha256": "@artifact",
-            "command": "Measure-Command { node tests/fixtures/javascript/app.js } (5x)"
+            "command": "node scripts/measure.js 5 tests/fixtures/javascript/app.js"
           }
         ]
       }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "output": "agents/output.schema.json",
-  "note": "Fonte única do contrato dos papéis. Os arquivos agents/<id>.toml (Codex) são mantidos como estão; .claude/agents/aire-<id>.md (Claude Code) é gerado por scripts/sync-claude-assets.js. phase, triggers e evidence alimentam o orquestrador (scripts/lib/orchestrator.js).",
+  "note": "Fonte única do contrato dos papéis. Os arquivos agents/<id>.toml (Codex) são mantidos como estão; .claude/agents/aire-<id>.md (Claude Code) é gerado por scripts/sync-claude-assets.js. phase, triggers, evidence e headless alimentam o orquestrador (scripts/lib/orchestrator.js).",
   "roles": [
     {
       "id": "supervisor",
@@ -65,6 +65,7 @@
       "phase": "analysis",
       "triggers": ["shader", "pipeline", "warmup", "renderdoc", "rga", "isa", "gfx1", "vulkan", "spir"],
       "evidence": ["command"],
+      "headless": {"allow": ["Bash(rga *)", "PowerShell(rga *)"], "hint": "O RGA está no PATH do AIRE: chame `rga` (ex.: rga -s vk-offline -c gfx1101 --comp <arquivo> --isa <saída> --analysis <saída>), com saídas em logs/ ou no diretório temporário."},
       "stopCriteria": "Pare com ISA/CSV ou captura citada e a hipótese testada, ou blocked se RGA/RenderDoc não estiver disponível.",
       "budget": {"maxTurns": 30}
     },
@@ -86,6 +87,7 @@
       "phase": "analysis",
       "triggers": ["performance", "desempenho", "fps", "frametime", "gargalo", "benchmark", "amd", "radeon", "rdna", "stutter", "medir", "medição", "medicao"],
       "evidence": ["command"],
+      "headless": {"allow": ["Bash(node scripts/measure.js *)", "PowerShell(node scripts/measure.js *)"], "hint": "Para medir fixtures JavaScript use `node scripts/measure.js <execuções> <arquivo em tests/fixtures>`; ele devolve tempos em JSON, com hash, versão do Node e CPU."},
       "stopCriteria": "Pare quando o gargalo estiver confirmado por medição citada ou quando faltar medição (insufficient-evidence).",
       "budget": {"maxTurns": 30}
     },

@@ -9,7 +9,7 @@ const orch = require('../scripts/lib/orchestrator');
 const report = require('../scripts/lib/report');
 const engines = require('../scripts/lib/engines');
 const {orchestrate, parseArgs} = require('../scripts/lib/orchestrate-cli');
-const {verdict} = require('../scripts/accept-role');
+const {verdict, accept} = require('../scripts/lib/acceptance');
 
 const root = path.resolve(__dirname, '..');
 const contract = orch.loadContract(root);
@@ -162,24 +162,35 @@ test('erro do motor vira invalid após as tentativas; orçamento esgotado pula o
   assert.deepEqual(s2.tasks.filter(t => t.status === 'skipped').map(t => t.role).sort(), ['debug', 'reverse']);
 });
 
-test('síntese pulada sem relatório aceito; divergência entre papéis aciona o supervisor', async () => {
+test('síntese pulada sem relatório aceito; sobreposições só entre especialistas e sem arbitragem extra', async () => {
   const empty = mission(['reverse', 'supervisor']);
   const s1 = await orch.runMission(empty, {roles, schema, schemaPath: contract.schemaPath, execute: fakeExecutor({
     reverse: {report: make('reverse', {status: 'blocked', findings: [], gaps: ['REA ausente']})},
   }, {calls: []})});
   assert.equal(s1.tasks.find(t => t.role === 'supervisor').status, 'skipped');
 
-  const split = mission(['reverse', 'debug']);
+  const split = mission(['knowledge', 'reverse', 'debug']);
   const log = {calls: []};
   const s2 = await orch.runMission(split, {roles, schema, schemaPath: contract.schemaPath, execute: fakeExecutor({
+    knowledge: {report: make('knowledge', {findings: [finding('registro antigo sobre a linha 2', [{source: 'fixture_native.c', line: 2}])]})},
     reverse: {report: make('reverse', {findings: [finding('fixture_add soma', [{source: 'fixture_native.c', line: 2, sha256: 'a'.repeat(64)}])]})},
-    debug: {report: make('debug', {findings: [finding('fixture_add subtrai', [{source: 'fixture_native.c', line: 2}])]})},
-    supervisor: {report: make('supervisor', {findings: [finding('soma, conforme a linha 2', [{source: 'fixture_native.c', line: 2}])]})},
+    debug: {report: make('debug', {findings: [finding('fixture_add retorna a + b', [{source: 'fixture_native.c', line: 2}])]})},
   }, log)});
-  assert.equal(s2.divergences.length, 1);
-  assert.equal(s2.tasks.at(-1).role, 'supervisor');
-  assert.match(log.calls.at(-1).prompt, /fixture_add subtrai/);
+  assert.equal(s2.overlaps.length, 1, 'knowledge (contexto) não entra');
+  assert.deepEqual(s2.overlaps[0].claims.map(c => c.role).sort(), ['debug', 'reverse']);
+  assert.ok(!s2.tasks.some(t => t.role === 'supervisor'), 'sobreposição não aciona supervisor');
   assert.equal(s2.status, 'complete');
+  assert.equal(s2.divergences, undefined);
+
+  const withSupervisor = mission(['reverse', 'debug', 'supervisor']);
+  const log3 = {calls: []};
+  await orch.runMission(withSupervisor, {roles, schema, schemaPath: contract.schemaPath, execute: fakeExecutor({
+    reverse: {report: make('reverse', {findings: [finding('fixture_add soma', [{source: 'fixture_native.c', line: 2}])]})},
+    debug: {report: make('debug', {findings: [finding('fixture_add retorna a + b', [{source: 'fixture_native.c', line: 2}])]})},
+    supervisor: {report: make('supervisor')},
+  }, log3)});
+  assert.match(log3.calls.at(-1).prompt, /"overlaps"[\s\S]*fixture_add retorna a \+ b/);
+  assert.match(log3.calls.at(-1).prompt, /compatíveis/);
 });
 
 test('motor Claude Code: comando por papel e leitura de structured_output', () => {
@@ -201,6 +212,17 @@ test('motor Claude Code: comando por papel e leitura de structured_output', () =
   assert.deepEqual(engine.parse({code: 0, stdout: JSON.stringify({result: 'ok\n```json\n' + JSON.stringify(gold) + '\n```'})}).report, gold);
   assert.match(engine.parse({code: 1, stdout: 'Error: not logged in'}).error, /não é JSON/);
   assert.match(engine.parse({code: 0, stdout: JSON.stringify({subtype: 'error_max_turns', result: ''})}).error, /error_max_turns/);
+  const denied = engine.parse({code: 0, stdout: JSON.stringify({result: '', permission_denials: [
+    {tool_name: 'mcp__rea__disassemble', tool_input: {}}, {tool_name: 'Bash', tool_input: {command: 'node -e 1'}}, {tool_name: 'Bash', tool_input: {command: 'node -e 1'}}]})});
+  assert.deepEqual(denied.permissionDenials, ['mcp__rea__disassemble', 'Bash(node -e 1)']);
+  // Pré-aprovação específica só para papéis com headless.allow; nada de shell geral.
+  assert.ok(!command.args.includes('--allowedTools'));
+  const shaders = engine.command(task, 'p', roles.get('shaders')).args;
+  assert.deepEqual(shaders.slice(shaders.indexOf('--allowedTools') + 1), roles.get('shaders').headless.allow);
+  for (const role of roles.values()) for (const rule of role.headless?.allow || []) {
+    assert.match(rule, /^(Bash|PowerShell)\([a-z]+ [^*]*\*?\)$|^mcp__[a-z_]+__[a-z_]+$/, `${role.id}: ${rule}`);
+    assert.ok(!/^(Bash|PowerShell)\((\*|node \*|cmd|powershell|pwsh|bash)/.test(rule), `${role.id}: regra ampla demais ${rule}`);
+  }
 });
 
 test('motor Codex: exec somente leitura, schema estrito, instruções do TOML e mesmos MCP dos launchers', () => {
@@ -268,9 +290,55 @@ test('CLI: dry-run não executa nem grava; --run grava o registro da missão em 
     let listed; show(['list'], {root: dir, output: v => { listed = v; }});
     assert.equal(listed[0].status, 'complete');
     assert.throws(() => show(['show', '../x'], {root: dir, output: () => {}}), /inválido/);
-    assert.equal(verdict('reverse', golden('reverse').fixture, out).passed, true);
-    assert.equal(verdict('reverse', {accept: {status: ['done'], mustMention: ['inexistente']}}, out).passed, false);
+    assert.equal(verdict('reverse', golden('reverse').fixture, out).outcome, 'pass');
+    assert.equal(verdict('reverse', {accept: {status: ['done'], mustMention: ['inexistente']}}, out).outcome, 'fail');
+
+    // Workspace isolado: o papel trabalha fora do AIRE, sem os gabaritos, e o diretório some no fim.
+    let seen;
+    fs.mkdirSync(path.join(dir, 'tests/fixtures/roles'), {recursive: true});
+    fs.writeFileSync(path.join(dir, 'tests/fixtures/roles/reverse.json'), '{"gabarito":true}');
+    fs.mkdirSync(path.join(dir, '.claude/agents'), {recursive: true});
+    fs.writeFileSync(path.join(dir, '.claude/agents/aire-reverse.md'), 'papel');
+    fs.writeFileSync(path.join(dir, 'AGENTS.md'), 'regras');
+    await orchestrate(['--run', '--workspace', 'isolated', '--roles', 'reverse', '--artifact', artifact, 'Qual o RVA?'], {root: dir, env, output: v => { out = v; },
+      execute: async (task, prompt, role, cwd) => {
+        seen = {cwd, outside: path.relative(dir, cwd).startsWith('..'), agent: fs.existsSync(path.join(cwd, '.claude/agents/aire-reverse.md')),
+          artifact: sha(path.relative(root, artifact)) === crypto.createHash('sha256').update(fs.readFileSync(path.join(cwd, 'tests/fixtures/native/fixture_native.exe'))).digest('hex'),
+          golden: fs.existsSync(path.join(cwd, 'tests/fixtures/roles/reverse.json')), agents: fs.existsSync(path.join(cwd, 'AGENTS.md'))};
+        return {report: golden('reverse').report, turns: 1};
+      }});
+    assert.deepEqual({...seen, cwd: undefined}, {cwd: undefined, outside: true, agent: true, artifact: true, golden: false, agents: true});
+    assert.equal(out.workspace, 'isolated');
+    assert.ok(!fs.existsSync(seen.cwd), 'workspace removido');
   } finally { fs.rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('aceite: pass, blocked só com a lacuna prevista, fail nos demais casos', async () => {
+  const fixture = {accept: {status: ['done', 'blocked'], prerequisite: 'rga', mustMention: ['64']}};
+  const summary = (status, extra = {}) => ({mission: 'm', turnsUsed: 1, costUsd: 0, tasks: [{role: 'shaders', status, attempts: 1}],
+    facts: [], gaps: [], ...extra});
+  assert.equal(verdict('shaders', fixture, summary('done', {facts: [{role: 'shaders', claim: 'local_size_x = 64'}]})).outcome, 'pass');
+  assert.equal(verdict('shaders', fixture, summary('done', {facts: [{role: 'shaders', claim: 'sem número'}]})).outcome, 'fail');
+  const blocked = verdict('shaders', fixture, summary('blocked', {gaps: ['shaders: RGA ausente no PATH']}));
+  assert.deepEqual([blocked.outcome, blocked.passed], ['blocked', false]);
+  assert.equal(verdict('shaders', fixture, summary('blocked', {gaps: ['shaders: cansei']})).outcome, 'fail');
+  assert.equal(verdict('shaders', fixture, summary('insufficient-evidence', {gaps: ['shaders: rga']})).outcome, 'fail');
+  let listed;
+  assert.equal(await accept(['all'], {root, env: {PATH: ''}, output: v => { listed = v; }}), 0);
+  assert.equal(listed.length, 8);
+  assert.ok(listed.every(item => item.workspace === 'isolated'));
+  await assert.rejects(accept(['../x'], {root, env: {}, output: () => {}}), /inválido/);
+});
+
+test('measure.js mede só fixtures JavaScript próprias', () => {
+  const {measure} = require('../scripts/measure');
+  const result = measure(root, 2, 'tests/fixtures/javascript/app.js');
+  assert.equal(result.ms.length, 2);
+  assert.equal(result.sha256, sha('tests/fixtures/javascript/app.js'));
+  assert.ok(result.medianMs > 0);
+  assert.throws(() => measure(root, 2, 'scripts/aire.js'), /tests\/fixtures/);
+  assert.throws(() => measure(root, 2, 'tests/fixtures/native/fixture_native.c'), /\.js/);
+  assert.throws(() => measure(root, 50, 'tests/fixtures/javascript/app.js'), /entre 1 e 20/);
 });
 
 test('spawnTask entrega o prompt por stdin e captura a saída', async () => {

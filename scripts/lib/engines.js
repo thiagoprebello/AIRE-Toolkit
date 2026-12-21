@@ -8,6 +8,15 @@ const {plainSchema, strictSchema, extractJson} = require('./report');
 
 const tail = text => String(text || '').trim().split(/\r?\n/).slice(-5).join(' | ').slice(0, 600);
 
+// Resume permission_denials do Claude Code: ferramenta e, para shell, o início do comando.
+function denials(list) {
+  if (!Array.isArray(list) || !list.length) return undefined;
+  return [...new Set(list.map(item => {
+    const command = item.tool_input?.command;
+    return command ? `${item.tool_name}(${String(command).slice(0, 80)})` : String(item.tool_name);
+  }))];
+}
+
 // Claude Code: `claude -p --agent aire-<papel>` com o MCP e o perfil dos launchers.
 function claudeEngine({root, executable, node, env, autonomy = 'work', mcpProfile, catalog, schema}) {
   if (!['safe', 'work'].includes(autonomy)) throw Error('orquestrador aceita só os perfis safe e work');
@@ -24,13 +33,18 @@ function claudeEngine({root, executable, node, env, autonomy = 'work', mcpProfil
         '-p', '--agent', `aire-${role.id}`, '--output-format', 'json', '--no-session-persistence',
         '--max-turns', String(task.maxTurns), '--json-schema', JSON.stringify(plainSchema(schema)),
       ]});
-      return {file: executable, args: plan.args, env: plan.env, input: prompt};
+      // Pré-aprovação específica do papel (agents/roles.json headless.allow), só nas execuções
+      // do orquestrador: em -p ninguém responde a pedidos de permissão. Nunca libera o shell inteiro.
+      const allow = role.headless?.allow || [];
+      const args = allow.length ? [...plan.args, '--allowedTools', ...allow] : plan.args;
+      return {file: executable, args, env: plan.env, input: prompt};
     },
     parse({code, stdout, stderr}) {
       let result;
       try { result = JSON.parse(stdout); } catch { return {exitCode: code, error: `saída do Claude Code não é JSON (código ${code}): ${tail(stderr || stdout)}`}; }
       const report = result.structured_output ?? extractJson(result.result);
-      const out = {exitCode: code, report, turns: result.num_turns, costUsd: result.total_cost_usd, sessionId: result.session_id};
+      const out = {exitCode: code, report, turns: result.num_turns, costUsd: result.total_cost_usd, sessionId: result.session_id,
+        permissionDenials: denials(result.permission_denials)};
       if (!report) out.error = `Claude Code terminou sem relatório (${result.subtype || 'sem subtipo'}): ${tail(result.result)}`;
       return out;
     },
@@ -85,4 +99,4 @@ function spawnTask({file, args, env, cwd, input, timeoutMs}) {
   });
 }
 
-module.exports = {claudeEngine, codexEngine, codexInstructions, spawnTask};
+module.exports = {denials, claudeEngine, codexEngine, codexInstructions, spawnTask};

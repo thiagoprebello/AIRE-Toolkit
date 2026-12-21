@@ -1,5 +1,5 @@
 {
-  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite da execução real (scripts/accept-role.js).",
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
   "question": "Recompile tests/fixtures/native/fixture_native.c em logs/build com a toolchain disponível, sem tocar no original, e registre toolchain, hashes de entrada e saída e smoke test.",
   "artifact": "tests/fixtures/native/fixture_native.c",
   "accept": {
@@ -7,6 +7,7 @@
       "done",
       "blocked"
     ],
+    "prerequisite": "compilador|toolchain|clang|gcc|msvc|cl\\.exe|mingw",
     "mustMention": []
   },
   "report": {

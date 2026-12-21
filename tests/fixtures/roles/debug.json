@@ -1,5 +1,5 @@
 {
-  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite da execução real (scripts/accept-role.js).",
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
   "question": "Em que condição Fixture.Main retorna 1? Cite a linha.",
   "artifact": "tests/fixtures/native/fixture.cs",
   "accept": {

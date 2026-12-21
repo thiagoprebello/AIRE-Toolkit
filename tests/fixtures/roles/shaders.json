@@ -1,5 +1,5 @@
 {
-  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite da execução real (scripts/accept-role.js).",
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
   "question": "Qual o tamanho de workgroup de basic.comp e quantos VGPRs o RGA reporta para gfx1101?",
   "artifact": "tests/fixtures/shaders/basic.comp",
   "accept": {
@@ -7,6 +7,7 @@
       "done",
       "blocked"
     ],
+    "prerequisite": "rga",
     "mustMention": [
       "64"
     ]
