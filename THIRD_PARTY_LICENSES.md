@@ -5,6 +5,7 @@ The private review tree includes the AIRE sources, owned fixtures, manifests, an
 | Component | Upstream license or terms | Release treatment |
 | --- | --- | --- |
 | Codex CLI | [Apache 2.0](https://github.com/openai/codex/blob/main/LICENSE) and separate hosted service terms | Official archive only |
+| Claude Code | [Anthropic terms](https://code.claude.com/docs/en/legal-and-compliance) | Official npm archive only; not redistributed |
 | REA | [MIT](https://github.com/morluto/rea/blob/main/LICENSE) with package-specific notices | Official package and optional skill |
 | Superpowers | [MIT at the pinned revision](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE) | Optional upstream skills; notice retained |
 | Ghidra | [Apache 2.0](https://github.com/NationalSecurityAgency/ghidra/blob/master/LICENSE) plus distribution notices | Official release archive |

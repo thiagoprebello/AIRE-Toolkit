@@ -4,7 +4,7 @@ AIRE can launch [Claude Code](https://code.claude.com/docs) as an alternative ag
 
 ## Requirements
 
-- Claude Code installed with the native Windows installer (`claude.exe`) and reachable through `PATH`, `runtime\claude\claude.exe`, or the `AIRE_CLAUDE` variable.
+- Claude Code. `Install.cmd` places a pinned copy in `runtime\claude` when no engine is found. You can also use your own copy, installed with the native Windows installer (`claude.exe`) and reachable through `PATH`, `runtime\claude\claude.exe`, or the `AIRE_CLAUDE` variable.
 - The same portable Node.js and REA runtime used by the Codex launchers.
 
 ## Launchers

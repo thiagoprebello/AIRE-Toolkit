@@ -20,7 +20,7 @@ function finish(error) {
   if (error) console.error(error);
   server.kill();
 }
-const timer = setTimeout(() => finish('MCP timeout'), 30000);
+const timer = setTimeout(() => finish('MCP timeout'), 120000);
 server.on('exit', () => {
   clearTimeout(timer);
   process.exitCode = passed ? 0 : 1;

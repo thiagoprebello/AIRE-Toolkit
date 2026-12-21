@@ -3,24 +3,32 @@
                    "url":  "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
                    "sha256":  "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
                    "checksum":  "upstream",
+                   "bytes":  569712708,
+                   "unpackedBytes":  908573269,
                    "version":  "12.2"
                },
     "java":  {
                  "url":  "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
                  "sha256":  "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
                  "checksum":  "upstream",
+                 "bytes":  141295462,
+                 "unpackedBytes":  304162101,
                  "version":  "25.0.5.1+2"
              },
     "node":  {
                  "url":  "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
                  "sha256":  "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
                  "checksum":  "upstream",
+                 "bytes":  37837704,
+                 "unpackedBytes":  104525697,
                  "version":  "24.23.0"
              },
     "codex":  {
                   "url":  "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-x86_64-pc-windows-msvc.exe.zip",
                   "sha256":  "ed468a3dd2e32167bfe9b15908bd7d1ca1644ea6ba75dea033cd0aafc535b664",
                   "checksum":  "upstream",
+                  "bytes":  204458661,
+                  "unpackedBytes":  603577703,
                   "version":  "0.173.0"
               },
     "rga":  {
@@ -35,5 +43,28 @@
                     "checksum":  "local-only",
                     "version":  "4.13",
                     "signature":  "Microsoft Authenticode valid"
-                }
+                },
+    "claude":  {
+                   "url":  "https://registry.npmjs.org/@anthropic-ai/claude-code-win32-x64/-/claude-code-win32-x64-2.1.351.tgz",
+                   "sha256":  "bea451cd29b8577407d5ce112e06a506cb5ccf9c50577827bdbf7aa6c9b0cba7",
+                   "checksum":  "local; archive matched the npm sha512 integrity",
+                   "bytes":  163785730,
+                   "unpackedBytes":  319077536,
+                   "version":  "2.1.351"
+               },
+    "rea":  {
+                "package":  "rea-agents",
+                "lock":  "config/rea/package-lock.json",
+                "checksum":  "npm lockfile integrity",
+                "bytes":  80000000,
+                "unpackedBytes":  245000000,
+                "version":  "7.0.0"
+            },
+    "semantic":  {
+                     "lock":  "config/semantic/package-lock.json",
+                     "checksum":  "npm lockfile integrity and config/intelligence.json",
+                     "bytes":  300000000,
+                     "unpackedBytes":  700000000,
+                     "version":  "3.8.1"
+                 }
 }

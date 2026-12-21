@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `Install.cmd`, which provisions the pinned portable Node.js, REA, Ghidra, Temurin JDK and an AI engine from official sources with hash verification, then tests the result. Optional: Codex and local embeddings.
+- `Setup.cmd` accepts either Claude Code or Codex, names the missing prerequisites and supports `--no-ghidra`.
 - Added a Claude Code engine: `Start-Claude*.cmd`, generated relocatable MCP configuration, Safe/Work/Full permission settings, dedicated `CLAUDE_CONFIG_DIR`, `CLAUDE.md`, `.claude/skills` and `.claude/agents`. See CLAUDE-CODE.md.
 - Added `agents/roles.json` and `agents/output.schema.json` as the role contract.
 - Launchers accept `--mcp-profile` and `--aire-agents` in any order. `aire.cmd`, `Doctor.cmd` and `Shell.cmd` clear an inherited `AIRE_NODE`.

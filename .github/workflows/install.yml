@@ -1,0 +1,64 @@
+name: Windows clean install
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Install.cmd
+      - scripts/install.*
+      - scripts/lib/install.js
+      - scripts/lib/find.js
+      - config/observed-versions.json
+      - config/rea/**
+      - config/semantic/**
+      - .github/workflows/install.yml
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: default
+            args: ''
+          - name: everything
+            args: --engine both --semantic
+    name: ${{ matrix.name }}
+    defaults:
+      run:
+        shell: cmd
+        working-directory: AIRE Toolkit
+    steps:
+      # The folder name has a space on purpose. No Node.js setup: the installer must bring its own.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: AIRE Toolkit
+          persist-credentials: false
+      - name: Install from scratch
+        run: .\Install.cmd --yes ${{ matrix.args }}
+      - name: Second run keeps everything
+        run: |
+          .\Install.cmd --dry-run ${{ matrix.args }} > "%RUNNER_TEMP%\plan.txt" || exit /b 1
+          type "%RUNNER_TEMP%\plan.txt"
+          findstr /c:"[ + ]" "%RUNNER_TEMP%\plan.txt" && exit /b 1
+          exit /b 0
+      - name: Installed engines start
+        run: |
+          runtime\claude\claude.exe --version || exit /b 1
+          if exist runtime\codex (runtime\codex\codex-x86_64-pc-windows-msvc.exe --version || exit /b 1)
+      - name: Local embeddings
+        if: matrix.name == 'everything'
+        shell: pwsh
+        run: |
+          $node = (Get-ChildItem runtime\node\node-*\node.exe).FullName
+          & $node -e "require('./scripts/lib/encoder').encoder().then(f=>f(['aire'],'query')).then(v=>console.log('dimensions:',v[0].length))"
+          exit $LASTEXITCODE
+      - name: Installed size
+        shell: pwsh
+        run: |
+          Get-ChildItem runtime, tools -Directory | ForEach-Object {
+            $size = (Get-ChildItem $_.FullName -Recurse -File -Force | Measure-Object Length -Sum).Sum
+            '{0}: {1:N0} bytes' -f $_.Name, $size
+          }

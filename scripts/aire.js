@@ -5,13 +5,7 @@ const {spawnSync} = require('child_process');
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'config','tools.json'),'utf8').replace(/^\uFEFF/,''));
 const env = {...process.env, AIRE_ROOT: root, CODEX_HOME: path.join(process.env.LOCALAPPDATA || require('os').homedir(), 'AIRE-Toolkit', 'codex')};
-function find(dir, names, depth = 0) {
-  if (depth > 8 || !fs.existsSync(dir)) return null;
-  let entries; try { entries = fs.readdirSync(dir,{withFileTypes:true}); } catch { return null; }
-  for (const name of names) { const entry = entries.find(e => e.isFile() && e.name.toLowerCase() === name.toLowerCase()); if(entry) return path.join(dir,entry.name); }
-  for(const e of entries) if(e.isDirectory() && !e.isSymbolicLink()) { const found=find(path.join(dir,e.name),names,depth+1); if(found) return found; }
-  return null;
-}
+const {findFile: find} = require('./lib/find');
 const tools = Object.fromEntries(manifest.map(item => [item.id, find(path.join(root,item.folder),item.names)]));
 if (tools.java) env.JAVA_HOME=path.dirname(path.dirname(tools.java));
 if (tools.ghidra) env.GHIDRA_INSTALL_DIR=path.dirname(tools.ghidra);
@@ -116,11 +110,16 @@ else if(mode==='setup') {
  doctor();
  const rea = path.join(root,'runtime','rea','node_modules','rea-agents','scripts','rea.mjs');
  const coreOnly = args.length === 1 && args[0] === '--core';
- if (args.length && !coreOnly) {
-  console.error('Usage: Setup.cmd [--core]');
+ const noGhidra = args.length === 1 && args[0] === '--no-ghidra';
+ if (args.length && !coreOnly && !noGhidra) {
+  console.error('Usage: Setup.cmd [--core | --no-ghidra]');
   process.exitCode = 2;
- } else if (!coreOnly && (!['codex', 'node', 'java', 'ghidra'].every(id => tools[id]) || !fs.existsSync(rea))) {
-  console.error('Provider prerequisites are missing. See INSTALLATION.md or run Setup.cmd --core.');
+  return;
+ }
+ const missing = coreOnly ? [] : require('./lib/install').missingPrerequisites({
+  tools, rea: fs.existsSync(rea), claude: require('./lib/claude').findClaude(root, env), ghidra: !noGhidra});
+ if (missing.length) {
+  console.error(`Missing prerequisites: ${missing.join(', ')}. Run .\\Install.cmd, see INSTALLATION.md, or use Setup.cmd --core.`);
   process.exitCode = 1;
  } else {
   process.exitCode = run(process.execPath, ['--test', '--test-isolation=none', 'tests/*.test.js']);

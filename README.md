@@ -14,6 +14,16 @@ AIRE helps investigators connect authorized software artifacts, specialized prov
 
 [Português](README.pt-BR.md) · [Installation](INSTALLATION.md) · [Architecture](ARCHITECTURE.md) · [Commands](COMMANDS.md)
 
+## Install
+
+Download or clone this repository on Windows x64 and run:
+
+```powershell
+.\Install.cmd
+```
+
+It shows what it will download, asks for confirmation, installs portable Node.js, REA, Ghidra, Java and Claude Code inside the AIRE folder, and tests the result. Then run `.\Start-Claude-Safe.cmd` and sign in with your own account. For Codex, use `.\Install.cmd --engine codex`. See [all options](INSTALLATION.md).
+
 ## Architecture at a glance
 
 Windows launchers configure Codex autonomy and provider access. The REA MCP server connects compatible analysis tools such as Ghidra. A separate Knowledge MCP server ranks scoped evidence with SQLite FTS5 and local multilingual vectors and returns references within a context budget. Agent skills and optional specialist roles guide investigation workflows. [Architecture diagram](ARCHITECTURE.md) · [Local retrieval](RAG.md) · [MCP profiles](MCP.md)
@@ -23,7 +33,7 @@ Windows launchers configure Codex autonomy and provider access. The REA MCP serv
 - **Validated with owned fixtures:** REA/Ghidra static analysis of a native x64 PE, REA JavaScript inspection, local lexical and semantic retrieval, and concurrent REA and knowledge MCP connections in authenticated Codex sessions.
 - **Implemented:** portable launchers, project-scoped memory, SQLite FTS5, local multilingual embeddings, hybrid ranking, context budgeting, tool and skill suggestions, and evidence references.
 - **Experimental:** custom subagent routing, specialized debugging and performance workflows, graphics tools, compatibility triage and recompilation support. Provider availability and validation vary by format.
-- **Dependencies:** portable Node.js 24.23.0 for the CLI and tests. Codex, REA and optional providers are provisioned separately for their workflows. See [installation](INSTALLATION.md) and [third-party notices](THIRD_PARTY_LICENSES.md).
+- **Dependencies:** `Install.cmd` downloads the pinned versions from their official sources and verifies them. See [installation](INSTALLATION.md) and [third-party notices](THIRD_PARTY_LICENSES.md).
 
 | Launcher | Autonomy |
 | --- | --- |
@@ -42,6 +52,6 @@ Use AIRE only with software you are authorized to inspect. Treat retrieved text 
 .\Start.cmd --mcp-profile standard
 ```
 
-The **v0.1.0-alpha** release contains the toolkit, dependency manifests, and owned test fixtures. Setup verifies already provisioned dependencies. Full offline relocation, automated provisioning and rollback remain on the [roadmap](ROADMAP.md).
+The **v0.1.0-alpha** release contains the toolkit, dependency manifests, and owned test fixtures. The automated installer is newer than that release and is available on `main`. Full offline relocation and rollback remain on the [roadmap](ROADMAP.md).
 
 AIRE's original code is licensed under [MIT](LICENSE). External components remain subject to their [own licenses and notices](THIRD_PARTY_LICENSES.md).

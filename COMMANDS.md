@@ -3,7 +3,8 @@
 | Entry point | Purpose |
 | --- | --- |
 | `Doctor.cmd` | Inventory and version checks |
-| `Setup.cmd` | Verify installed prerequisites and run tests |
+| `Install.cmd` | Download, verify and test the pinned dependencies ([options](INSTALLATION.md)) |
+| `Setup.cmd [--core \| --no-ghidra]` | Verify installed prerequisites and run tests |
 | `Start-Safe.cmd`, `Start.cmd`, `Start-Full.cmd` | Launch the Codex CLI with the selected autonomy policy |
 | `Start.cmd --mcp-profile standard` | Load the reduced REA catalog |
 | `Start.cmd --mcp-profile full` | Load the complete REA catalog |
