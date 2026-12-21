@@ -7,4 +7,5 @@ Proposed initial tag: `v0.1.0-alpha`.
 - Extend independent multi-agent acceptance and advanced orchestration.
 - Add reflection and automated evaluation with reproducible evidence.
 - Improve semantic retrieval calibration across domains and larger corpora.
+- Upgrade installed components through `Install.cmd`.
 - Implement and verify update activation and rollback.

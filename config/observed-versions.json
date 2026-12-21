@@ -57,14 +57,14 @@
                 "lock":  "config/rea/package-lock.json",
                 "checksum":  "npm lockfile integrity",
                 "bytes":  80000000,
-                "unpackedBytes":  245000000,
+                "unpackedBytes":  208760138,
                 "version":  "7.0.0"
             },
     "semantic":  {
                      "lock":  "config/semantic/package-lock.json",
                      "checksum":  "npm lockfile integrity and config/intelligence.json",
                      "bytes":  300000000,
-                     "unpackedBytes":  700000000,
+                     "unpackedBytes":  527069136,
                      "version":  "3.8.1"
                  }
 }

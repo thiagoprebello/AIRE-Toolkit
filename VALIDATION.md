@@ -8,8 +8,10 @@
 | REA Standard and Full plus Knowledge MCP | Exercised in authenticated operational Codex sessions with owned fixtures |
 | Ghidra native x64 PE and REA JavaScript | Owned fixture analysis verified in the operational installation |
 | Managed .NET, Electron, debugging, memory, performance and graphical providers | Provider-specific acceptance still required |
-| Setup | Core tests require portable Node. Full setup requires already provisioned dependencies |
-| Automated provisioning, offline relocation, activation and rollback | Pending |
+| Setup | Core tests require portable Node. Full setup requires provisioned dependencies and one engine |
+| `Install.cmd --yes` from scratch, default and `--engine both --semantic`, followed by REA JavaScript and Ghidra x64 fixture analysis | Validated on a clean GitHub Actions Windows runner |
+| Interactive confirmation of the installer, engine login after installation | Not exercised |
+| Offline relocation, activation and rollback | Pending |
 
 ## Claude Code
 
