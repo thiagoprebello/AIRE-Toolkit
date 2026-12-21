@@ -1,0 +1,36 @@
+{
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
+  "question": "Qual o tamanho de workgroup de basic.comp e quantos VGPRs o RGA reporta para gfx1101?",
+  "artifact": "tests/fixtures/shaders/basic.comp",
+  "accept": {
+    "status": [
+      "done",
+      "blocked"
+    ],
+    "prerequisite": "rga",
+    "mustMention": [
+      "64"
+    ]
+  },
+  "report": {
+    "role": "shaders",
+    "question": "Qual o tamanho de workgroup de basic.comp e quantos VGPRs o RGA reporta para gfx1101?",
+    "status": "done",
+    "findings": [
+      {
+        "claim": "local_size_x = 64; o RGA reporta o uso de VGPRs na análise de gfx1101.",
+        "evidence": [
+          {
+            "source": "tests/fixtures/shaders/basic.comp",
+            "line": 2,
+            "sha256": "@artifact",
+            "command": "rga -s vk-offline -c gfx1101 --comp tests/fixtures/shaders/basic.comp --analysis <log>"
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "gaps": [],
+    "confidence": "medium"
+  }
+}

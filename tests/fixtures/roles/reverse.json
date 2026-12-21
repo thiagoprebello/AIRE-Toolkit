@@ -1,0 +1,34 @@
+{
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
+  "question": "Em que endereço (RVA) está a função fixture_add e quantos parâmetros ela recebe?",
+  "artifact": "tests/fixtures/native/fixture_native.exe",
+  "accept": {
+    "status": [
+      "done"
+    ],
+    "mustMention": [
+      "fixture_add"
+    ]
+  },
+  "report": {
+    "role": "reverse",
+    "question": "Em que endereço (RVA) está a função fixture_add e quantos parâmetros ela recebe?",
+    "status": "done",
+    "findings": [
+      {
+        "claim": "fixture_add recebe dois inteiros e está no RVA 0x1000.",
+        "evidence": [
+          {
+            "source": "tests/fixtures/native/fixture_native.exe",
+            "address": "0x1000",
+            "sha256": "4fc21e69b6f476b8502b1070aab7c235473c86923342c1ca8a33adda0997329d",
+            "command": "mcp__rea__list_procedures"
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "gaps": [],
+    "confidence": "high"
+  }
+}

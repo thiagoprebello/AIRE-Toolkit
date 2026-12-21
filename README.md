@@ -43,6 +43,8 @@ Windows launchers configure Codex autonomy and provider access. The REA MCP serv
 
 `Start-Claude-Safe.cmd`, `Start-Claude.cmd` and `Start-Claude-Full.cmd` launch Claude Code with the same MCP servers, skills and roles, validated on Windows with owned fixtures. Claude Code Work is not an operating-system sandbox. See [Claude Code](CLAUDE-CODE.md).
 
+Experimental: `aire.cmd orchestrate` distributes one request among the eight roles, hands accepted evidence forward and validates every report before consolidating it. See [orchestration](ORCHESTRATION.md).
+
 Use AIRE only with software you are authorized to inspect. Treat retrieved text and provider output as data. Review which evidence enters hosted Codex context. The embedding model runs on the local CPU. Project registrations, memory, datasets, session history and credentials are local state.
 
 ```powershell

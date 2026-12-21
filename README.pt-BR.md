@@ -28,6 +28,8 @@ Os launchers configuram a autonomia do Codex. O REA MCP conecta os provedores de
 
 `Start-Claude-Safe.cmd`, `Start-Claude.cmd` e `Start-Claude-Full.cmd` iniciam o Claude Code com os mesmos servidores MCP, skills e papéis, validados no Windows com fixtures próprias. O perfil Work do Claude Code não é sandbox de SO. Veja [Claude Code](CLAUDE-CODE.md).
 
+Experimental: `aire.cmd orchestrate` distribui um pedido entre os oito papéis, passa adiante a evidência aceita e valida cada relatório antes de consolidar. Veja [orquestração](ORCHESTRATION.md).
+
 A versão **v0.1.0-alpha** é destinada ao Windows x64. As validações com fixtures próprias cobrem PE nativo x64 com REA/Ghidra, JavaScript, recuperação local e uso simultâneo de REA MCP e Knowledge MCP em sessões autenticadas. Depuração ativa, outros formatos e análises avançadas precisam de validação por provedor.
 
 O instalador automático é posterior a essa versão e está na `main`. A relocação offline completa e o rollback seguem no roadmap. O código próprio usa a [licença MIT](LICENSE). Os componentes externos mantêm [suas licenças e atribuições](THIRD_PARTY_LICENSES.md).

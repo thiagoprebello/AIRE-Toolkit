@@ -26,4 +26,10 @@ Windows x64 acceptance with Claude Code 2.1.351 and owned fixtures. Fixture hash
 | Work headless session: `aire-reverse` on the native x64 fixture with REA `open_binary`, `list_procedures`, `get_evidence_bundle`, `close_binary` | Validated on Windows |
 | Safe/Work rejection of permission-widening arguments; Full cancelled without the interactive confirmation | Validated on Windows |
 | stream-json telemetry summary | Validated on Windows |
+| `aire orchestrate`: routing, phases, evidence hand-off, report validation, retries, budget, overlaps, isolated workspace, acceptance verdicts | Local regression tests with a fake engine |
+| `aire orchestrate --run` with Claude Code: 8 roles and one routed mission (159dc06) | Ran on Windows; not blind (roles could read `tests/fixtures/roles`). Routed mission `partial` |
+| `aire accept` in the isolated workspace, 7 roles (271a4fb) | Windows: reverse, review, debug, shaders, supervisor `pass`; knowledge `blocked` (Knowledge MCP returned no records); amd `blocked` (measured, no baseline to isolate the cause); zero denied calls. Ran before `--restricted`, so user-level Claude Code settings still applied |
+| `aire accept review` with `--restricted` and the role passed by `--agents` (7b9a2c9) | Windows: `pass`, zero denied calls, temporary workspace removed. Logs of the previous re-run show no read of `tests/fixtures/roles` (the report keeps only the final answer, so this is an indication, not proof) |
+| `--restricted` blocking reads outside the workspace (folders granted in user settings, such as `projects` and `memory`); the other six roles under `--restricted`; Knowledge MCP with a data root; amd baseline; routed mission after the fixes; recompile | Not exercised |
+| `aire orchestrate --engine codex` | Not exercised |
 | Interactive Full session, session resume, the other seven roles, Standard profile context effect | Not exercised |

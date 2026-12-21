@@ -27,31 +27,7 @@ function frontmatter(text) {
   return fields;
 }
 
-// Validador mínimo para as palavras-chave usadas em agents/output.schema.json.
-function validate(node, value, where = '$') {
-  const errors = [];
-  if (node.enum && !node.enum.includes(value)) errors.push(`${where}: fora do enum`);
-  if (node.type === 'string') {
-    if (typeof value !== 'string') return [`${where}: não é string`];
-    if (node.minLength && value.length < node.minLength) errors.push(`${where}: vazio`);
-    if (node.pattern && !new RegExp(node.pattern).test(value)) errors.push(`${where}: padrão`);
-  }
-  if (node.type === 'integer' && !Number.isInteger(value)) errors.push(`${where}: não é inteiro`);
-  if (node.type === 'array') {
-    if (!Array.isArray(value)) return [`${where}: não é array`];
-    if (node.minItems && value.length < node.minItems) errors.push(`${where}: poucos itens`);
-    value.forEach((item, i) => errors.push(...validate(node.items, item, `${where}[${i}]`)));
-  }
-  if (node.type === 'object') {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return [`${where}: não é objeto`];
-    for (const key of node.required || []) if (!(key in value)) errors.push(`${where}.${key}: ausente`);
-    for (const [key, item] of Object.entries(value)) {
-      if (!node.properties[key]) { if (node.additionalProperties === false) errors.push(`${where}.${key}: não permitido`); continue; }
-      errors.push(...validate(node.properties[key], item, `${where}.${key}`));
-    }
-  }
-  return errors;
-}
+const validate = require('../scripts/lib/report').validateSchema;
 
 test('contrato tem exatamente os papéis do launcher, com todos os campos', () => {
   assert.deepEqual(contract.roles.map(role => role.id), agents.roles);
@@ -65,6 +41,10 @@ test('contrato tem exatamente os papéis do launcher, com todos os campos', () =
     for (const server of role.mcp) assert.ok(['rea', 'aire_knowledge'].includes(server), `${role.id}: mcp ${server}`);
     for (const tool of role.tools) assert.match(tool, /^(Read|Grep|Glob|Bash|Edit|Write)$/, `${role.id}: ${tool}`);
     assert.ok(fs.existsSync(path.join(root, 'agents', `${role.id}.toml`)), `${role.id}.toml (Codex)`);
+    assert.ok(['context', 'analysis', 'review', 'synthesis'].includes(role.phase), `${role.id}.phase`);
+    assert.ok(Array.isArray(role.triggers) && Array.isArray(role.evidence), `${role.id}: triggers/evidence`);
+    if (role.phase === 'analysis') assert.ok(role.triggers.length >= 3, `${role.id}: gatilhos de roteamento`);
+    for (const requirement of role.evidence) for (const key of requirement.split('|')) assert.ok(schema.properties.findings.items.properties.evidence.items.properties[key], `${role.id}: evidência ${key}`);
   }
   assert.equal(contract.output, 'agents/output.schema.json');
 });

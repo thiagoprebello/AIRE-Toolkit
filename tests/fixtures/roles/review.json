@@ -1,0 +1,32 @@
+{
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
+  "question": "Revise o diff: ele introduz regressão de comportamento?",
+  "diff": "tests/fixtures/roles/review.diff",
+  "accept": {
+    "status": [
+      "done"
+    ],
+    "mustMention": [
+      "fixture_add"
+    ]
+  },
+  "report": {
+    "role": "review",
+    "question": "Revise o diff: ele introduz regressão de comportamento?",
+    "status": "done",
+    "findings": [
+      {
+        "claim": "Regressão: fixture_add passa a subtrair, então fixture_result vira -1 em vez de 5.",
+        "evidence": [
+          {
+            "source": "tests/fixtures/native/fixture_native.c",
+            "line": 2
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "gaps": [],
+    "confidence": "high"
+  }
+}

@@ -1,6 +1,16 @@
 name: Windows clean install
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - Install.cmd
+      - scripts/install.*
+      - scripts/lib/install.js
+      - scripts/lib/find.js
+      - config/observed-versions.json
+      - config/rea/**
+      - config/semantic/**
+      - .github/workflows/install.yml
   pull_request:
     paths:
       - Install.cmd
@@ -15,6 +25,8 @@ permissions:
   contents: read
 jobs:
   install:
+    # Branches in this repository already run on push; pull_request covers forks.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
     runs-on: windows-latest
     timeout-minutes: 40
     strategy:
@@ -48,6 +60,7 @@ jobs:
       - name: Installed engines start
         run: |
           runtime\claude\claude.exe --version || exit /b 1
+          runtime\claude\claude.exe --help | findstr /l /c:"--restricted" || exit /b 1
           if exist runtime\codex (runtime\codex\codex-x86_64-pc-windows-msvc.exe --version || exit /b 1)
       - name: Local embeddings
         if: matrix.name == 'everything'

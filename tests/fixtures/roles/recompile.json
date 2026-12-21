@@ -1,0 +1,33 @@
+{
+  "note": "Relatório-ouro de formato para testes offline; os valores não são resultados medidos. accept define o aceite real (aire accept), que roda em workspace isolado sem acesso a este arquivo.",
+  "question": "Recompile tests/fixtures/native/fixture_native.c em logs/build com a toolchain disponível, sem tocar no original, e registre toolchain, hashes de entrada e saída e smoke test.",
+  "artifact": "tests/fixtures/native/fixture_native.c",
+  "accept": {
+    "status": [
+      "done",
+      "blocked"
+    ],
+    "prerequisite": "compilador|toolchain|clang|gcc|msvc|cl\\.exe|mingw",
+    "mustMention": []
+  },
+  "report": {
+    "role": "recompile",
+    "question": "Recompile tests/fixtures/native/fixture_native.c em logs/build com a toolchain disponível, sem tocar no original, e registre toolchain, hashes de entrada e saída e smoke test.",
+    "status": "done",
+    "findings": [
+      {
+        "claim": "Build reproduzido com clang; original inalterado.",
+        "evidence": [
+          {
+            "source": "tests/fixtures/native/fixture_native.c",
+            "sha256": "@artifact",
+            "command": "clang -O2 -nostdlib -o logs/build/fixture_native.exe tests/fixtures/native/fixture_native.c"
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "gaps": [],
+    "confidence": "medium"
+  }
+}
