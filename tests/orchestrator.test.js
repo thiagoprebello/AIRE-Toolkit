@@ -231,6 +231,33 @@ test('motor Claude Code: comando por papel e leitura de structured_output', () =
   assert.ok(debug.includes('mcp__rea__procedure_assembly') && !debug.includes('mcp__rea__inspect_with_objdump'));
 });
 
+test('motor Claude Code isolado: --restricted, ferramentas do papel e definição via --agents com skills embutidas', () => {
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aire-iso-'));
+  try {
+    const env = {AIRE_CLAUDE_CONFIG_DIR: path.join(workDir, 'state'), PATH: ''};
+    assert.throws(() => engines.claudeEngine({root, executable: 'claude', node: '/node', env, mcpProfile: 'full', catalog: 'full', schema, isolated: true}), /workDir/);
+    const engine = engines.claudeEngine({root, executable: 'claude', node: '/node', env, mcpProfile: 'full', catalog: 'full', schema, isolated: true, workDir});
+    engine.prepare([roles.get('reverse'), roles.get('review')]);
+    const task = mission(['reverse']).tasks[0];
+    const args = engine.command(task, 'p', roles.get('reverse')).args;
+    const at = flag => args[args.indexOf(flag) + 1];
+    assert.ok(args.includes('--restricted'));
+    assert.equal(at('--tools'), roles.get('reverse').tools.join(','));
+    assert.equal(at('--agent'), 'aire-reverse');
+    assert.ok(args.includes('--strict-mcp-config') && args.includes('--settings'));
+    const definition = JSON.parse(fs.readFileSync(at('--agents'), 'utf8'))['aire-reverse'];
+    assert.deepEqual(definition.tools, ['Read', 'Grep', 'Glob', 'Bash', 'mcp__rea__*', 'mcp__aire_knowledge__*']);
+    assert.deepEqual(definition.disallowedTools, ['Edit', 'Write', 'NotebookEdit']);
+    assert.equal(definition.maxTurns, 40);
+    assert.match(definition.prompt, /## Skill aire-reverse-engineering\n[\s\S]*Identifique formato/);
+    assert.match(definition.prompt, /## Critério de parada/);
+    assert.doesNotMatch(definition.prompt, /^---/);
+    assert.ok(args.indexOf('--allowedTools') > args.indexOf('--agents'), 'regras headless depois das opções do modo isolado');
+    const repo = engines.claudeEngine({root, executable: 'claude', node: '/node', env, mcpProfile: 'full', catalog: 'full', schema});
+    assert.ok(!repo.command(task, 'p', roles.get('reverse')).args.includes('--restricted'));
+  } finally { fs.rmSync(workDir, {recursive: true, force: true}); }
+});
+
 test('motor Codex: exec somente leitura, schema estrito, instruções do TOML e mesmos MCP dos launchers', () => {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aire-codex-'));
   try {
@@ -261,7 +288,7 @@ test('overrides MCP do Codex são os mesmos para launcher e orquestrador', () =>
 
 function tempRoot() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aire-orch-'));
-  for (const file of ['agents/roles.json', 'agents/output.schema.json', 'agents/review.toml', 'config/intelligence.json', 'tests/fixtures/native/fixture_native.exe']) {
+  for (const file of ['agents/roles.json', 'agents/output.schema.json', 'agents/review.toml', 'config/intelligence.json', '.agents/skills/aire-reverse-engineering/SKILL.md', 'tests/fixtures/native/fixture_native.exe']) {
     fs.mkdirSync(path.dirname(path.join(dir, file)), {recursive: true});
     fs.copyFileSync(path.join(root, file), path.join(dir, file));
   }

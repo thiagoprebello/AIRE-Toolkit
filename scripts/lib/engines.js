@@ -18,15 +18,25 @@ function denials(list) {
 }
 
 // Claude Code: `claude -p --agent aire-<papel>` com o MCP e o perfil dos launchers.
-function claudeEngine({root, executable, node, env, autonomy = 'work', mcpProfile, catalog, schema}) {
+// isolated: --restricted (ignora settings de usuário, projeto e local, confina as ferramentas de arquivo
+// ao diretório de trabalho e remove o shell, salvo o que --tools nomear) e o papel via --agents.
+function claudeEngine({root, executable, node, env, autonomy = 'work', mcpProfile, catalog, schema, isolated = false, workDir = null, schemaPath = 'agents/output.schema.json'}) {
   if (!['safe', 'work'].includes(autonomy)) throw Error('orquestrador aceita só os perfis safe e work');
   const {launchPlan} = require('./claude');
   const base = launchPlan({root, node, autonomy, mcpProfile, catalog, env, args: []});
+  if (isolated && !workDir) throw Error('modo isolado exige workDir');
+  const agentsFile = role => path.join(workDir, `agent-${role.id}.json`);
   return {
-    name: 'claude', autonomy,
-    prepare() {
+    name: 'claude', autonomy, isolated,
+    prepare(roles = []) {
       fs.mkdirSync(path.dirname(base.mcpPath), {recursive: true});
       fs.writeFileSync(base.mcpPath, JSON.stringify(base.config, null, 2));
+      if (!isolated) return;
+      const {agentDefinition} = require('./claude-assets');
+      fs.mkdirSync(workDir, {recursive: true});
+      for (const role of roles) {
+        fs.writeFileSync(agentsFile(role), JSON.stringify({[`aire-${role.id}`]: agentDefinition(root, role, schemaPath)}, null, 2));
+      }
     },
     command(task, prompt, role) {
       const plan = launchPlan({root, node, autonomy, mcpProfile, catalog, env, args: [
@@ -36,7 +46,8 @@ function claudeEngine({root, executable, node, env, autonomy = 'work', mcpProfil
       // Pré-aprovação específica do papel (agents/roles.json headless.allow), só nas execuções
       // do orquestrador: em -p ninguém responde a pedidos de permissão. Nunca libera o shell inteiro.
       const allow = role.headless?.allow || [];
-      const args = allow.length ? [...plan.args, '--allowedTools', ...allow] : plan.args;
+      const args = isolated ? [...plan.args, '--restricted', '--tools', role.tools.join(','), '--agents', agentsFile(role)] : [...plan.args];
+      if (allow.length) args.push('--allowedTools', ...allow);
       return {file: executable, args, env: plan.env, input: prompt};
     },
     parse({code, stdout, stderr}) {

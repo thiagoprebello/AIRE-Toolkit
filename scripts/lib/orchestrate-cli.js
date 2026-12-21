@@ -69,7 +69,8 @@ function makeEngine(options, {root, tools, env, contract, workDir}) {
   const common = {root, node: process.execPath, env, catalog: catalogs[mcpProfile], schema: contract.schema};
   if (options.engine === 'claude') {
     const executable = require('./claude').findClaude(root, env) || 'claude';
-    return {engine: engines.claudeEngine({...common, executable, autonomy: options.autonomy, mcpProfile}), executable, found: executable !== 'claude'};
+    return {engine: engines.claudeEngine({...common, executable, autonomy: options.autonomy, mcpProfile,
+      isolated: options.workspace === 'isolated', workDir, schemaPath: contract.schemaPath}), executable, found: executable !== 'claude'};
   }
   const executable = tools.codex || 'codex';
   return {engine: engines.codexEngine({...common, executable, workDir}), executable, found: Boolean(tools.codex)};
@@ -106,7 +107,7 @@ async function orchestrate(args, {root, tools = {}, env = process.env, output, e
     return 0;
   }
   if (!found && !execute) throw Error(`${options.engine} não encontrado; rode Doctor.cmd`);
-  engine.prepare();
+  engine.prepare([...new Set(mission.tasks.map(task => task.role))].map(id => contract.roles.get(id)));
   fs.mkdirSync(workDir, {recursive: true});
   const cwd = options.workspace === 'isolated' ? createWorkspace(root, mission) : root;
   if (cwd !== root) mission.workspace = cwd;

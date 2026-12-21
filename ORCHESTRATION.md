@@ -1,6 +1,6 @@
 # Multi-agent orchestration
 
-**Status: experimental.** Offline regression tests cover routing, phases, evidence hand-off, report validation, retries and stop criteria with a fake engine. A first Windows run of all eight roles with Claude Code found that the acceptance was not blind and that headless permissions blocked some roles; both are addressed below and the affected roles are being re-run. See [VALIDATION.md](VALIDATION.md). The Codex engine adapter has not been exercised.
+**Status: experimental.** Offline regression tests cover routing, phases, evidence hand-off, report validation, retries and stop criteria with a fake engine. On Windows with Claude Code, a first run of all eight roles showed that the acceptance was not blind and that headless permissions blocked some roles. A blind re-run of seven roles in the isolated workspace gave five `pass` and two `blocked` (knowledge, amd), with no denied calls. `--restricted` was added after that re-run. See [VALIDATION.md](VALIDATION.md). The Codex engine adapter has not been exercised.
 
 `aire orchestrate` turns one request into a *mission*: it picks roles from `agents/roles.json`, runs them in phases through Claude Code or Codex, validates every report against `agents/output.schema.json` and the role's evidence requirements, and consolidates facts, hypotheses and gaps.
 
@@ -60,7 +60,7 @@ A role can declare `headless.allow` in `agents/roles.json`: specific rules passe
 
 ## Workspace
 
-`--workspace repo` (default for `orchestrate`) runs the roles in the AIRE folder. `--workspace isolated` (default for `accept`) creates a temporary folder outside AIRE with only `AGENTS.md`, `CLAUDE.md`, `.claude/agents`, `.claude/skills`, `scripts/measure.js` and the mission's artifact and diff at their relative paths, runs the roles there and deletes it at the end. Claude Code denies reads outside the working directory in `-p`, so the role cannot see the acceptance answers or the rest of the repository. The MCP servers still run from the AIRE folder. Codex's read-only sandbox can still read absolute paths, so isolation is weaker there.
+`--workspace repo` (default for `orchestrate`) runs the roles in the AIRE folder. `--workspace isolated` (default for `accept`) creates a temporary folder outside AIRE with only `AGENTS.md`, `CLAUDE.md`, `.claude/agents`, `.claude/skills`, `scripts/measure.js` and the mission's artifact and diff at their relative paths, runs the roles there and deletes it at the end. With Claude Code each task also runs with `--restricted`: user, project and local settings files are ignored, so directories or rules granted in earlier interactive sessions do not apply; built-in file tools are confined to the working directory; and the shell exists only if the role lists `Bash` in `tools` (named with `--tools`). Restricted mode does not load `.claude/agents`, so the role is passed with `--agents <file>` (its contract rendered as the prompt, with its AIRE skills embedded) and selected with `--agent`. Managed settings, `--settings` (the AIRE profile) and `--mcp-config` still apply. The MCP servers run from the AIRE folder, and REA tools that take a file path can still open files outside the workspace. Codex's read-only sandbox can read absolute paths, so isolation is weaker there.
 
 ## Records
 

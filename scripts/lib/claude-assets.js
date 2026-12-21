@@ -51,6 +51,22 @@ function renderAgent(role, schemaPath) {
   return lines.join('\n');
 }
 
+// Definição do papel no formato --agents do Claude Code (JSON), para execuções em modo --restricted,
+// que não carregam .claude/agents nem .claude/skills: o corpo vira prompt e as skills vão embutidas.
+function agentDefinition(root, role, schemaPath) {
+  const text = renderAgent(role, schemaPath);
+  const body = text.slice(text.indexOf('\n---\n', 4) + 5).replace(header + '\n', '');
+  const skills = role.skills.map(name => {
+    const file = path.join(root, '.agents', 'skills', name, 'SKILL.md');
+    const skill = fs.readFileSync(file, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
+    return `\n## Skill ${name}\n${skill}\n`;
+  });
+  const definition = {description: role.description, prompt: body + skills.join(''),
+    tools: [...role.tools, ...role.mcp.map(mcpPattern)], maxTurns: role.budget.maxTurns, model: 'inherit'};
+  if (role.writeAccess === 'none') definition.disallowedTools = ['Edit', 'Write', 'NotebookEdit'];
+  return definition;
+}
+
 // Devolve o mapa caminho-relativo -> conteúdo esperado para tudo o que é gerado.
 function expectedAssets(root) {
   const files = new Map();
@@ -90,4 +106,4 @@ function syncAssets(root) {
   return {written: stale, extra};
 }
 
-module.exports = {renderAgent, expectedAssets, diffAssets, syncAssets, listFiles};
+module.exports = {renderAgent, agentDefinition, expectedAssets, diffAssets, syncAssets, listFiles};
