@@ -303,10 +303,11 @@ test('CLI: dry-run não executa nem grava; --run grava o registro da missão em 
     await orchestrate(['--run', '--workspace', 'isolated', '--roles', 'reverse', '--artifact', artifact, 'Qual o RVA?'], {root: dir, env, output: v => { out = v; },
       execute: async (task, prompt, role, cwd) => {
         seen = {cwd, outside: path.relative(dir, cwd).startsWith('..'), agent: fs.existsSync(path.join(cwd, '.claude/agents/aire-reverse.md')),
-          artifact: sha(path.relative(root, artifact)) === crypto.createHash('sha256').update(fs.readFileSync(path.join(cwd, 'tests/fixtures/native/fixture_native.exe'))).digest('hex'),
+          artifact: crypto.createHash('sha256').update(fs.readFileSync(path.join(cwd, 'tests/fixtures/native/fixture_native.exe'))).digest('hex') === sha('tests/fixtures/native/fixture_native.exe'),
           golden: fs.existsSync(path.join(cwd, 'tests/fixtures/roles/reverse.json')), agents: fs.existsSync(path.join(cwd, 'AGENTS.md'))};
         return {report: golden('reverse').report, turns: 1};
       }});
+    assert.ok(seen, `executor não chamado: ${JSON.stringify(out.tasks)}`);
     assert.deepEqual({...seen, cwd: undefined}, {cwd: undefined, outside: true, agent: true, artifact: true, golden: false, agents: true});
     assert.equal(out.workspace, 'isolated');
     assert.ok(!fs.existsSync(seen.cwd), 'workspace removido');
