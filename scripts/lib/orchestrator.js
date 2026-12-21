@@ -109,6 +109,7 @@ function buildPrompt(mission, task, role, schemaPath) {
     const last = task.history[task.history.length - 1];
     lines.push(`Tentativa ${task.attempts + 1}. A anterior foi recusada ou ficou sem evidência suficiente: ${[...(last.errors || []), ...(last.gaps || [])].join('; ')}`);
   }
+  lines.push('Execução headless: ninguém aprova permissões. Shell encadeado (cd, &&, ;), executar o artefato ou binários e ler fora do diretório de trabalho são negados; use Read, Grep e Glob e as ferramentas MCP. O SHA-256 acima já foi calculado pelo AIRE: não recalcule no shell.');
   if (role.headless?.hint) lines.push(role.headless.hint);
   lines.push(`Requisitos de evidência deste papel para cada finding com status done: ${(role.evidence || []).join(', ') || 'source'} ("a|b" = qualquer um).`,
     `Critério de parada: ${role.stopCriteria}`,

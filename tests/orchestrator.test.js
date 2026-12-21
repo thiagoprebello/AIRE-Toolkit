@@ -119,6 +119,7 @@ test('missão: contexto antes dos especialistas, paralelismo limitado, evidênci
   const reversePrompt = log.calls.find(c => c.task === 't2-reverse').prompt;
   assert.match(reversePrompt, /memória: fixture própria/, 'evidência do knowledge chega ao especialista');
   assert.match(reversePrompt, /"role": "reverse"/);
+  assert.match(reversePrompt, /não recalcule no shell/);
   const synthesisPrompt = log.calls.at(-1).prompt;
   assert.match(synthesisPrompt, /RGA ausente/);
   assert.match(synthesisPrompt, /fixture_add soma/);
@@ -216,13 +217,18 @@ test('motor Claude Code: comando por papel e leitura de structured_output', () =
     {tool_name: 'mcp__rea__disassemble', tool_input: {}}, {tool_name: 'Bash', tool_input: {command: 'node -e 1'}}, {tool_name: 'Bash', tool_input: {command: 'node -e 1'}}]})});
   assert.deepEqual(denied.permissionDenials, ['mcp__rea__disassemble', 'Bash(node -e 1)']);
   // Pré-aprovação específica só para papéis com headless.allow; nada de shell geral.
-  assert.ok(!command.args.includes('--allowedTools'));
+  assert.ok(!engine.command(task, 'p', roles.get('review')).args.includes('--allowedTools'), 'papel sem headless.allow não ganha regra');
   const shaders = engine.command(task, 'p', roles.get('shaders')).args;
   assert.deepEqual(shaders.slice(shaders.indexOf('--allowedTools') + 1), roles.get('shaders').headless.allow);
   for (const role of roles.values()) for (const rule of role.headless?.allow || []) {
     assert.match(rule, /^(Bash|PowerShell)\([a-z]+ [^*]*\*?\)$|^mcp__[a-z_]+__[a-z_]+$/, `${role.id}: ${rule}`);
     assert.ok(!/^(Bash|PowerShell)\((\*|node \*|cmd|powershell|pwsh|bash)/.test(rule), `${role.id}: regra ampla demais ${rule}`);
+    // Ferramentas REA que executam programa externo ou alteram a análise ficam de fora.
+    assert.ok(!/__(inspect_with_objdump|annotate_|define_|rename_|set_|patch|write|debug_|run_|start_|launch)/.test(rule), `${role.id}: ${rule}`);
+    if (rule.startsWith('mcp__')) assert.ok(role.mcp.includes(rule.split('__')[1]), `${role.id}: MCP ${rule} fora do contrato`);
   }
+  const debug = engine.command(task, 'p', roles.get('debug')).args;
+  assert.ok(debug.includes('mcp__rea__procedure_assembly') && !debug.includes('mcp__rea__inspect_with_objdump'));
 });
 
 test('motor Codex: exec somente leitura, schema estrito, instruções do TOML e mesmos MCP dos launchers', () => {

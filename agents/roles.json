@@ -44,6 +44,7 @@
       "phase": "analysis",
       "triggers": ["revers", "engenharia", "binári", "binari", "executáv", "executav", "função", "funcao", "rva", "símbolo", "simbolo", "decompil", "ghidra", "pe x64", "javascript", "bundle"],
       "evidence": ["sha256", "address|line"],
+      "headless": {"allow": ["mcp__rea__binary_overview", "mcp__rea__list_segments", "mcp__rea__procedure_info", "mcp__rea__procedure_assembly", "mcp__rea__read_function_instructions", "mcp__rea__procedure_pseudo_code", "mcp__rea__analyze_function", "mcp__rea__procedure_references", "mcp__rea__procedure_callers", "mcp__rea__inspect_native_instruction", "mcp__rea__read_bytes", "mcp__rea__inspect_native_exports", "mcp__rea__inspect_native_load_image", "mcp__rea__inspect_byte_entropy"], "hint": "Ferramentas REA de leitura pré-aprovadas nesta execução: binary_overview, list_segments, procedure_info, procedure_assembly, read_function_instructions, procedure_pseudo_code, analyze_function, procedure_references, procedure_callers, inspect_native_instruction, read_bytes, inspect_native_exports, inspect_native_load_image, inspect_byte_entropy. inspect_with_objdump e qualquer execução do artefato continuam negadas."},
       "stopCriteria": "Pare quando a pergunta tiver resposta com endereço/linha e hash do artefato, ou declare blocked se a ferramenta exigida estiver ausente.",
       "budget": {"maxTurns": 40}
     },
@@ -109,6 +110,7 @@
       "phase": "analysis",
       "triggers": ["crash", "falha", "exceção", "excecao", "exception", "dump", "travamento", "erro", "stack", "debug", "depura"],
       "evidence": ["line|address"],
+      "headless": {"allow": ["mcp__rea__binary_overview", "mcp__rea__list_segments", "mcp__rea__procedure_info", "mcp__rea__procedure_assembly", "mcp__rea__read_function_instructions", "mcp__rea__procedure_pseudo_code", "mcp__rea__analyze_function", "mcp__rea__procedure_references", "mcp__rea__procedure_callers", "mcp__rea__inspect_native_instruction", "mcp__rea__read_bytes", "mcp__rea__inspect_native_exports", "mcp__rea__inspect_native_load_image", "mcp__rea__inspect_byte_entropy"], "hint": "Ferramentas REA de leitura pré-aprovadas nesta execução: binary_overview, list_segments, procedure_info, procedure_assembly, read_function_instructions, procedure_pseudo_code, analyze_function, procedure_references, procedure_callers, inspect_native_instruction, read_bytes, inspect_native_exports, inspect_native_load_image, inspect_byte_entropy. inspect_with_objdump e qualquer execução do artefato continuam negadas."},
       "stopCriteria": "Pare quando a causa estiver reproduzida ou refutada, citando a evidência; caso contrário insufficient-evidence com o próximo teste sugerido.",
       "budget": {"maxTurns": 40}
     },
